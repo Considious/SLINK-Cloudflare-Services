@@ -48,7 +48,7 @@ result when the stored metadata matches.
 
 1. Confirm the `slink-graphics-assets` bucket exists and its public access is disabled.
 2. Connect a Worker named `slink-agent-assets` to this repository with the project root
-   `workers/agent-assets`, build command `npm test`, and deploy command
+   `workers/agent-assets`, build command `npm run build`, and deploy command
    `npx wrangler deploy`. The checked-in configuration supplies the R2 binding.
 3. For optional password-based uploads, generate a random 32-byte token as 64 lowercase hex characters in your
    credential store. Save the SHA-256 of that exact token string as the Worker
