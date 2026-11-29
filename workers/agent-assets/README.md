@@ -1,5 +1,43 @@
 # SLINK agent artwork upload API
 
+## PDA release publishing
+
+The asset Worker continues to build from this repository. Its PDA receiver
+accepts signed push events from `Considious/Torn-Scripts` for changes under
+`SLINK-PDA/`. The `cloudflare-migration` branch publishes to preview, and
+`main` publishes to stable when that branch contains the distribution build.
+
+1. Set the asset Worker's Cloudflare Builds command to `npm run build` and
+   keep its repository and deploy command. Create a Deploy Hook for its
+   production branch. Save the hook URL as the Worker runtime secret
+   `PDA_DEPLOY_HOOK_URL`.
+2. Set `PDA_BUILD_TOKEN` to one private random token in both the Worker
+   runtime secrets and the Cloudflare Builds secrets. A build reads pending
+   jobs once per invocation and fetches each exact commit. Configure
+   `PDA_GITHUB_READ_TOKEN` in both environments before making Torn-Scripts
+   private. It only needs access to that repository with Contents read.
+3. Set a private `PDA_GITHUB_WEBHOOK_SECRET` on the Worker. Under
+   Torn-Scripts repository settings, add a webhook for push events with
+   content type `application/json` and the same secret.
+   Use this payload URL:
+
+   ```text
+   https://slink-agent-assets.richard-johnson554.workers.dev/v1/pda-build/github
+   ```
+
+4. Push a change under `SLINK-PDA/` after setup. Check GitHub Recent
+   Deliveries for the exact queued commit, then check the asset Worker build
+   logs for its release ID. If Cloudflare rejects a build trigger, redeliver
+   the failed webhook. If the build starts and later fails, retry it from the
+   Builds history. An interrupted or stale publication leaves the active
+   release selected.
+
+Stable installation and updates use `/pda/dashboard.user.js`. Preview uses
+`/pda/preview/dashboard.user.js`. Each launcher checks the manifest in its
+own channel. Releases are stored in the existing private graphics bucket.
+Runtime bundles are immutable and served only after every file is verified.
+Check the preview on Android and iOS before directing users to stable.
+
 This Worker has one R2 binding, to the private `slink-graphics-assets` bucket.
 The API only accepts WebP, PNG and JPEG uploads of up to 4 MiB. It checks
 the file signature and verifies the SHA-256 in the object key before writing.
