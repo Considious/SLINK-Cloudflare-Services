@@ -88,7 +88,7 @@ async function compareCommits(env, before, after) {
   const headers = { 'User-Agent': 'SLINK-PDA-Build', Accept: 'application/vnd.github+json' };
   if (env.PDA_GITHUB_READ_TOKEN) headers.Authorization = 'Bearer ' + env.PDA_GITHUB_READ_TOKEN;
   const response = await fetch('https://api.github.com/repos/' + repository + '/compare/' + before + '...' + after,
-    { headers, redirect: 'error', signal: AbortSignal.timeout(4500) });
+    { headers, redirect: 'manual', signal: AbortSignal.timeout(4500) });
   if (!response.ok) throw new PdaRequestError(502, 'GitHub could not compare PDA revisions (HTTP ' + response.status + ').');
   return response.json();
 }
@@ -151,7 +151,7 @@ async function onGithubPush(request, env) {
     let hookStatus = null;
     let hookFailure = 'network-error';
     try {
-      const response = await fetch(hook, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(4500) });
+      const response = await fetch(hook.href, { method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(4500) });
       hookStatus = response.status;
       const result = await response.json().catch(() => null);
       if (response.ok && result?.success === true && typeof result.result?.build_uuid === 'string') {

@@ -41,7 +41,10 @@ function fixture(t) {
   const env = { GRAPHICS_ASSETS: bucket, PDA_GITHUB_WEBHOOK_SECRET: githubSecret,
     PDA_DEPLOY_HOOK_URL: deployHook, PDA_BUILD_TOKEN: builderToken };
   let hookRequests = 0, hookFailed = false, history = 'behind';
-  t.mock.method(globalThis, 'fetch', async input => {
+  t.mock.method(globalThis, 'fetch', async (input, options) => {
+    assert.equal(typeof input, 'string', 'Worker subrequests use URL strings');
+    if (options?.redirect === 'error') throw new TypeError('Workers does not support redirect: error');
+    assert.equal(options?.redirect, 'manual', 'Do not forward Deploy Hook or GitHub credentials through redirects');
     if (String(input) === deployHook) {
       hookRequests++;
       return hookFailed ? new Response('', { status: 500 }) :
