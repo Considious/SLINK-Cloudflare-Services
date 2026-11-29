@@ -104,7 +104,12 @@ test('deduplicates simultaneous deliveries and allows redelivery after a rejecte
   assert.deepEqual(twins.map(response => response.status).sort(), [200, 202]);
   assert.equal(f.hookRequests(), 1);
   f.hookFailed(true);
-  assert.equal((await f.push({ before: B, after: C })).status, 502);
+  const rejected = await f.push({ before: B, after: C });
+  assert.equal(rejected.status, 502);
+  const error = await rejected.json();
+  assert.equal(error.hookStatus, 500);
+  assert.equal(error.hookFailure, 'http-error');
+  assert.ok(!JSON.stringify(error).includes(deployHook));
   f.hookFailed(false);
   assert.equal((await f.push({ before: B, after: C })).status, 202);
   const late = await (await f.push()).json();

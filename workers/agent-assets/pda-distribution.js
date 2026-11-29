@@ -148,14 +148,24 @@ async function onGithubPush(request, env) {
     const claim = await updateState(bucket, channel, current, next);
     if (!claim) continue;
     let buildId;
+    let hookStatus = null;
+    let hookFailure = 'network-error';
     try {
       const response = await fetch(hook, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(4500) });
-      const result = response.ok ? await response.json() : null;
-      if (typeof result?.result?.build_uuid !== 'string' || !result.success) throw Error('Build did not start.');
-      buildId = result.result.build_uuid;
-    } catch {
+      hookStatus = response.status;
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.success === true && typeof result.result?.build_uuid === 'string') {
+        buildId = result.result.build_uuid;
+      } else {
+        hookFailure = response.ok ? 'unexpected-response' : 'http-error';
+      }
+    } catch (error) {
+      if (error?.name === 'TimeoutError') hookFailure = 'timeout';
+    }
+    if (!buildId) {
       await updateState(bucket, channel, claim, { ...next, claimUntil: 0 });
-      return json({ error: 'Cloudflare did not accept the PDA build trigger. Redeliver the GitHub webhook.', commit, channel }, 502);
+      return json({ error: 'Cloudflare did not accept the PDA build trigger. Redeliver the GitHub webhook.',
+        commit, channel, hookStatus, hookFailure }, 502);
     }
     await updateState(bucket, channel, claim, { ...next, buildId, claimUntil: 0 });
     return json({ queued: true, commit, channel, buildId }, 202);
