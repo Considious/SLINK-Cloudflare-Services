@@ -40,6 +40,7 @@ async function buildJob({ channel, branch, commit }) {
   if (!Object.hasOwn(branches, channel) || branches[channel] !== branch || !commitPattern.test(commit)) {
     throw Error('Build control returned an invalid PDA source job.');
   }
+  console.log('PDA build requested for ' + branch + ' at ' + commit + '.');
   const work = await mkdtemp(join(tmpdir(), 'slink-pda-build-'));
   try {
     const git = (...args) => {
@@ -87,6 +88,7 @@ async function buildJob({ channel, branch, commit }) {
 if (buildToken) {
   const pending = await controlRequest('/jobs');
   if (!Array.isArray(pending?.jobs) || pending.jobs.length > 2) throw Error('PDA build control returned an invalid job list.');
+  if (!pending.jobs.length) console.log('No pending PDA push jobs.');
   const results = await Promise.allSettled(pending.jobs.map(buildJob));
   for (const result of results) {
     if (result.status === 'rejected') {
