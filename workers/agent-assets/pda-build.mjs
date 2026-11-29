@@ -4,8 +4,8 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const origin = 'https://slink-agent-assets.richard-johnson554.workers.dev';
-const control = origin + '/v1/pda-build';
+const publicOrigin = 'https://assets.sharedliveintelligencenetwork.app';
+const control = 'https://slink-agent-assets.richard-johnson554.workers.dev/v1/pda-build';
 const repository = 'https://github.com/Considious/Torn-Scripts.git';
 const branches = { stable: 'main', preview: 'cloudflare-migration' };
 const commitPattern = /^[a-f0-9]{40}$/;
@@ -58,7 +58,7 @@ async function buildJob({ channel, branch, commit }) {
     const steps = [
       ['npm', ['ci', '--no-audit', '--no-fund']],
       ['npm', ['run', 'test:distribution']],
-      ['npm', ['run', 'build:distribution', '--', '--out', join(work, 'compiled'), '--origin', origin]],
+      ['npm', ['run', 'build:distribution', '--', '--out', join(work, 'compiled'), '--origin', publicOrigin]],
     ];
     for (const [command, args] of steps) {
       execFileSync(command, args, { cwd: pda, env: subprocessEnv, stdio: 'inherit' });
@@ -74,8 +74,8 @@ async function buildJob({ channel, branch, commit }) {
     })));
     if (channel === 'preview') {
       files['dashboard.user.js'] = files['dashboard.user.js']
-        .replaceAll(origin + '/pda/dashboard.user.js', origin + '/pda/preview/dashboard.user.js')
-        .replace(origin + '/pda/manifest.json', origin + '/pda/preview/manifest.json');
+        .replaceAll(publicOrigin + '/pda/dashboard.user.js', publicOrigin + '/pda/preview/dashboard.user.js')
+        .replace(publicOrigin + '/pda/manifest.json', publicOrigin + '/pda/preview/manifest.json');
     }
     manifest.releaseId = 'sha256-' + sha256([commit, channel, manifest.revision, sha256(files['dashboard.user.js'])].join('\n'));
     const result = await controlRequest('/publish/' + channel, { commit, manifest, files });
