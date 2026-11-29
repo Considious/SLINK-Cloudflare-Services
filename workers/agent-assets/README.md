@@ -28,9 +28,10 @@ accepts signed push events from `Considious/Torn-Scripts` for changes under
 4. Push a change under `SLINK-PDA/` after setup. Check GitHub Recent
    Deliveries for the exact queued commit, then check the asset Worker build
    logs for its release ID. If Cloudflare rejects a build trigger, redeliver
-   the failed webhook. If the build starts and later fails, retry it from the
-   Builds history. An interrupted or stale publication leaves the active
-   release selected.
+   the failed webhook after checking its Response body. Share only the
+   `hookStatus` and `hookFailure` fields when troubleshooting. If the build
+   starts and later fails, retry it from the Builds history. An interrupted
+   or stale publication leaves the active release selected.
 
 Stable installation and updates use `/pda/dashboard.user.js`. Preview uses
 `/pda/preview/dashboard.user.js`. Each launcher checks the manifest in its
