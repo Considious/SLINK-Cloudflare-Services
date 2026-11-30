@@ -11,6 +11,7 @@ const webhookPath = '/v1/pda-build/github';
 const controlPath = '/v1/pda-build';
 const statePath = channel => 'pda/control/' + channel + '.json';
 const objectPath = (release, file) => 'pda/releases/' + release + '/' + file;
+const stableInstallerFallback = 'https://raw.githubusercontent.com/Considious/Torn-Scripts/main/SLINK-PDA/SLINK_PDA_Dashboard.user.js';
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 
 class PdaRequestError extends Error {
@@ -188,6 +189,26 @@ async function storeImmutable(bucket, release, name, text) {
   return stored.uploaded;
 }
 
+async function fallbackInstaller(request) {
+  try {
+    const upstream = await fetch(stableInstallerFallback, {
+      redirect: 'manual', signal: AbortSignal.timeout(5000),
+    });
+    if (!upstream.ok) return null;
+    const source = await upstream.text();
+    if (!source.startsWith('// ==UserScript==') || !/^\/\/ @name\s+SLINK PDA Dashboard\s*$/m.test(source) ||
+        !source.includes('// ==/UserScript==')) return null;
+    return new Response(request.method === 'HEAD' ? null : source, { headers: {
+      'Content-Type': 'text/javascript; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': '*',
+      'X-Content-Type-Options': 'nosniff',
+    } });
+  } catch {
+    return null;
+  }
+}
+
 async function publish(request, bucket, channel) {
   const { commit, manifest, files } = parseJson(await readBody(request, 8 * 1024 * 1024)) || {};
   if (!commitPattern.test(commit || '') || manifest?.mode !== 'compiled' || manifest.schema !== 1 ||
@@ -269,7 +290,15 @@ async function serve(request, pathname, bucket) {
     if (!await bucket.head(objectPath(release, 'manifest.json'))) release = null;
   }
   const object = release && await bucket.get(objectPath(release, file));
-  if (!object) return json({ error: 'PDA distribution file is not published.' }, 404);
+  if (!object) {
+    // A first-time installer request can arrive before the first stable R2 release
+    // is activated. Serve the authored, installable script during that gap.
+    if (channelPath && !channelPath[1] && file === 'dashboard.user.js') {
+      const fallback = await fallbackInstaller(request);
+      if (fallback) return fallback;
+    }
+    return json({ error: 'PDA distribution file is not published.' }, 404);
+  }
   const response = new Response(request.method === 'HEAD' ? null : object.body, { headers: {
     'Content-Type': file === 'manifest.json' ? 'application/json; charset=utf-8' :
       file === 'dashboard.user.js' ? 'text/javascript; charset=utf-8' : 'text/plain; charset=utf-8',
