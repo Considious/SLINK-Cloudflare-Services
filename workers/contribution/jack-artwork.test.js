@@ -48,3 +48,16 @@ test('Jack distinguishes absent and incorrectly versioned objects', async ()=>{
   assert.equal(bad.status,503);
   assert.match((await bad.json()).error,/checksum/);
 });
+
+test('PDA can read the same private artwork as text through its mobile bridge', async ()=>{
+  const incoming = new URL(url+'?encoding=base64');
+  const forbidden = route({incoming,scopes:[]});
+  assert.equal((await forbidden.pending).status,403);
+  assert.equal(forbidden.reads(),0);
+  const bytes = new Uint8Array(size).fill(231);
+  const {pending} = route({incoming,object:{size,customMetadata:{sha256:hash},arrayBuffer:async()=>bytes.buffer}});
+  const response = await pending;
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('Cache-Control'),'private, no-store');
+  assert.deepEqual(Buffer.from((await response.json()).image,'base64'),Buffer.from(bytes));
+});
