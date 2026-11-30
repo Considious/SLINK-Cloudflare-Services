@@ -1,0 +1,428 @@
+{
+  "candy-cartel-addiction.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-addiction.48d3c7ab06967cbbd65f7abae44cf3fb38edfd8943a9e53760df83a70868128e.webp",
+    "type": "image/webp",
+    "size": 43844,
+    "sha256": "48d3c7ab06967cbbd65f7abae44cf3fb38edfd8943a9e53760df83a70868128e"
+  },
+  "candy-cartel-background.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-background.8a3b72099e98229f7a69e2b52cc1f7ba6ecbe3166855ba7566f7955bac347990.webp",
+    "type": "image/webp",
+    "size": 304328,
+    "sha256": "8a3b72099e98229f7a69e2b52cc1f7ba6ecbe3166855ba7566f7955bac347990"
+  },
+  "candy-cartel-booster.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-booster.28d966ea89a4e479566e7d313c982d6d69e75c71a297b7cfc1da22e2367cdfee.webp",
+    "type": "image/webp",
+    "size": 38054,
+    "sha256": "28d966ea89a4e479566e7d313c982d6d69e75c71a297b7cfc1da22e2367cdfee"
+  },
+  "candy-cartel-brand.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-brand.5e7a6cb7a1167e9d207db2c59f70bd4914cfd7f15f61b47f53398d64e676f12f.webp",
+    "type": "image/webp",
+    "size": 32528,
+    "sha256": "5e7a6cb7a1167e9d207db2c59f70bd4914cfd7f15f61b47f53398d64e676f12f"
+  },
+  "candy-cartel-casino.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-casino.bd564498601e4b95b3b0671f0319634d899c17b2238aaf6b1d1b326edaf9fd0d.webp",
+    "type": "image/webp",
+    "size": 46482,
+    "sha256": "bd564498601e4b95b3b0671f0319634d899c17b2238aaf6b1d1b326edaf9fd0d"
+  },
+  "candy-cartel-drug.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-drug.f6099cbf014392b08e19c074ab80e2f74cd8f6638efdc89c24fa0844ddb2f27d.webp",
+    "type": "image/webp",
+    "size": 43424,
+    "sha256": "f6099cbf014392b08e19c074ab80e2f74cd8f6638efdc89c24fa0844ddb2f27d"
+  },
+  "candy-cartel-education.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-education.cfb640efe70ea941d15a3b5a9086668b948e6a68843c3ff3a1619ba818d92fee.webp",
+    "type": "image/webp",
+    "size": 48580,
+    "sha256": "cfb640efe70ea941d15a3b5a9086668b948e6a68843c3ff3a1619ba818d92fee"
+  },
+  "candy-cartel-flight.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-flight.27ebd295b93069ff9697eec9df142f35518a1be3ce7905bb504149b1d57745b2.webp",
+    "type": "image/webp",
+    "size": 48338,
+    "sha256": "27ebd295b93069ff9697eec9df142f35518a1be3ce7905bb504149b1d57745b2"
+  },
+  "candy-cartel-frame-chocolate-v2.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-frame-chocolate-v2.756fd5abfa7f256783a1587ea3b569e33cbdd356497bc3f2818c9cd9cc7d896b.webp",
+    "type": "image/webp",
+    "size": 54368,
+    "sha256": "756fd5abfa7f256783a1587ea3b569e33cbdd356497bc3f2818c9cd9cc7d896b"
+  },
+  "candy-cartel-market.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-market.b53e3b8b5db76bf6c79d4384547296cc0566fd5ecf95a0e4d9637dadce05e65e.webp",
+    "type": "image/webp",
+    "size": 41972,
+    "sha256": "b53e3b8b5db76bf6c79d4384547296cc0566fd5ecf95a0e4d9637dadce05e65e"
+  },
+  "candy-cartel-medical.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-medical.b7c0820a9679d17d69c6ba8e6841b7bb3ea7493a9977bbc850d82681d6111252.webp",
+    "type": "image/webp",
+    "size": 36748,
+    "sha256": "b7c0820a9679d17d69c6ba8e6841b7bb3ea7493a9977bbc850d82681d6111252"
+  },
+  "candy-cartel-oc.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-oc.f17b1b06beddf1cbd47f30feeea714659c56339cfe777dcbe25f5060601eb6be.webp",
+    "type": "image/webp",
+    "size": 55918,
+    "sha256": "f17b1b06beddf1cbd47f30feeea714659c56339cfe777dcbe25f5060601eb6be"
+  },
+  "candy-cartel-racing.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-racing.29bb6c65875e6b5d084217f30faa48d36b74c835b978aff5663395cf50b9c90b.webp",
+    "type": "image/webp",
+    "size": 54844,
+    "sha256": "29bb6c65875e6b5d084217f30faa48d36b74c835b978aff5663395cf50b9c90b"
+  },
+  "candy-cartel-shopping.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-shopping.b5cb4bf59b08bb9e590d8f6e991617f1e0d13c95e7b75375fcf8ad86bd52c794.webp",
+    "type": "image/webp",
+    "size": 51402,
+    "sha256": "b5cb4bf59b08bb9e590d8f6e991617f1e0d13c95e7b75375fcf8ad86bd52c794"
+  },
+  "candy-cartel-stocks.webp": {
+    "key": "assets/themes/candy-cartel/candy-cartel-stocks.1cf0ec14b845f985b85228fde5d1d13fb046544afd4f8998b3c9d117c2d3c891.webp",
+    "type": "image/webp",
+    "size": 48214,
+    "sha256": "1cf0ec14b845f985b85228fde5d1d13fb046544afd4f8998b3c9d117c2d3c891"
+  },
+  "christmas2026-background.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-background.9f8b3d30c86ce5420e25caf365ce279b1691069429531dbca3d3631616282988.webp",
+    "type": "image/webp",
+    "size": 593248,
+    "sha256": "9f8b3d30c86ce5420e25caf365ce279b1691069429531dbca3d3631616282988"
+  },
+  "christmas2026-brand.png": {
+    "key": "assets/themes/naughty-list/christmas2026-brand.5b526912c65517cfbf5d3db013588b31b8f855c59bb97ad6da9e5cfec5e148f1.png",
+    "type": "image/png",
+    "size": 44355,
+    "sha256": "5b526912c65517cfbf5d3db013588b31b8f855c59bb97ad6da9e5cfec5e148f1"
+  },
+  "christmas2026-buttonChain.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-buttonchain.4292d9142965c6ece8354b126ba65dadda6151591f3740dfb25ad8e6e062e04b.webp",
+    "type": "image/webp",
+    "size": 90588,
+    "sha256": "4292d9142965c6ece8354b126ba65dadda6151591f3740dfb25ad8e6e062e04b"
+  },
+  "christmas2026-frame.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-frame.220904711d6ae7faf2ffb981853118566c11fb8b11ecb2ce8783bb4b24fe8aa1.webp",
+    "type": "image/webp",
+    "size": 196204,
+    "sha256": "220904711d6ae7faf2ffb981853118566c11fb8b11ecb2ce8783bb4b24fe8aa1"
+  },
+  "christmas2026-note.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-note.0f720f27c80738daced2d81da90f74a2b75a8a170063e5e0d1d43a23599ac203.webp",
+    "type": "image/webp",
+    "size": 61896,
+    "sha256": "0f720f27c80738daced2d81da90f74a2b75a8a170063e5e0d1d43a23599ac203"
+  },
+  "christmas2026-prop-addiction.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-addiction.9e2e4630a1e9e31a01258749c59be5fbb84e92d42bac53b477391927b1c535dd.webp",
+    "type": "image/webp",
+    "size": 45760,
+    "sha256": "9e2e4630a1e9e31a01258749c59be5fbb84e92d42bac53b477391927b1c535dd"
+  },
+  "christmas2026-prop-booster.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-booster.e41818de72660ab54684ae726d9f644f32fe51db7fb76c4c5adf95ee112bf091.webp",
+    "type": "image/webp",
+    "size": 28664,
+    "sha256": "e41818de72660ab54684ae726d9f644f32fe51db7fb76c4c5adf95ee112bf091"
+  },
+  "christmas2026-prop-casino.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-casino.998fb68c4183c824924a74db84fde6d3f71f65654510aa0cd7a3fbc61453ff87.webp",
+    "type": "image/webp",
+    "size": 47096,
+    "sha256": "998fb68c4183c824924a74db84fde6d3f71f65654510aa0cd7a3fbc61453ff87"
+  },
+  "christmas2026-prop-drug.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-drug.ce6e3d0a19116e23e77ce8e03fc639f6f4c737db2d31a354fe0c0cfef9fb32d4.webp",
+    "type": "image/webp",
+    "size": 30054,
+    "sha256": "ce6e3d0a19116e23e77ce8e03fc639f6f4c737db2d31a354fe0c0cfef9fb32d4"
+  },
+  "christmas2026-prop-education.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-education.a2dbfa21eff1dd8902a690819d0c7d9b18b0f7d12a4b918834eee3f185e6206c.webp",
+    "type": "image/webp",
+    "size": 45194,
+    "sha256": "a2dbfa21eff1dd8902a690819d0c7d9b18b0f7d12a4b918834eee3f185e6206c"
+  },
+  "christmas2026-prop-flight.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-flight.d28fee23b1aa8a310d72123639d96cd7243c9d27c974e0f56a0588f7f785b1e7.webp",
+    "type": "image/webp",
+    "size": 48566,
+    "sha256": "d28fee23b1aa8a310d72123639d96cd7243c9d27c974e0f56a0588f7f785b1e7"
+  },
+  "christmas2026-prop-market.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-market.0ed6803a81848fc24f608870385b59fb6d5c5e0b676d21ffe53b80f3fc45ff8f.webp",
+    "type": "image/webp",
+    "size": 45876,
+    "sha256": "0ed6803a81848fc24f608870385b59fb6d5c5e0b676d21ffe53b80f3fc45ff8f"
+  },
+  "christmas2026-prop-medical.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-medical.8e56284ba97e509ee2425a37de00b3d1e16c38d14d1586315bab028cb2c893cc.webp",
+    "type": "image/webp",
+    "size": 31562,
+    "sha256": "8e56284ba97e509ee2425a37de00b3d1e16c38d14d1586315bab028cb2c893cc"
+  },
+  "christmas2026-prop-oc.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-oc.8ce7d791300d35e6cb61f640f90a1be762c967b20936d80b8630ccc143256a22.webp",
+    "type": "image/webp",
+    "size": 44058,
+    "sha256": "8ce7d791300d35e6cb61f640f90a1be762c967b20936d80b8630ccc143256a22"
+  },
+  "christmas2026-prop-racing.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-racing.0329d757831aa348853cde614a4c305711789f4d6f7023ad4bd135471c2c83d4.webp",
+    "type": "image/webp",
+    "size": 47686,
+    "sha256": "0329d757831aa348853cde614a4c305711789f4d6f7023ad4bd135471c2c83d4"
+  },
+  "christmas2026-prop-shopping.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-shopping.9607da5186e571dfdfb51971c1820f4b31e16581fecf3e69e39d7240eb346cee.webp",
+    "type": "image/webp",
+    "size": 46320,
+    "sha256": "9607da5186e571dfdfb51971c1820f4b31e16581fecf3e69e39d7240eb346cee"
+  },
+  "christmas2026-prop-stocks.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-prop-stocks.530049a4f64192aa1b7fb5d08349454b6dfd5cda320add190ce35ab8fa2d6fb4.webp",
+    "type": "image/webp",
+    "size": 46426,
+    "sha256": "530049a4f64192aa1b7fb5d08349454b6dfd5cda320add190ce35ab8fa2d6fb4"
+  },
+  "christmas2026-sideRail.webp": {
+    "key": "assets/themes/naughty-list/christmas2026-siderail.9e18e214008f42752108201aadb46edf529e4cad9ccabdf3b953d5cfc252ce38.webp",
+    "type": "image/webp",
+    "size": 29498,
+    "sha256": "9e18e214008f42752108201aadb46edf529e4cad9ccabdf3b953d5cfc252ce38"
+  },
+  "gothic-valentines-background.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-background.36991bfef2e9a5328354a163666c13498f16840c87e9ea53ec7217670b08fa30.png",
+    "type": "image/png",
+    "size": 2462557,
+    "sha256": "36991bfef2e9a5328354a163666c13498f16840c87e9ea53ec7217670b08fa30"
+  },
+  "gothic-valentines-badge-ivory.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-badge-ivory.e8548fdefdc266dc9338258ac4c0bf607376383b98fdb1fce9329862975dd6df.png",
+    "type": "image/png",
+    "size": 25430,
+    "sha256": "e8548fdefdc266dc9338258ac4c0bf607376383b98fdb1fce9329862975dd6df"
+  },
+  "gothic-valentines-blood-004.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-blood-004.70701d67b3f79baee948bcc25e1320b47aa3fb6877f1772676bbda6e6d4507ed.png",
+    "type": "image/png",
+    "size": 1042240,
+    "sha256": "70701d67b3f79baee948bcc25e1320b47aa3fb6877f1772676bbda6e6d4507ed"
+  },
+  "gothic-valentines-blood-025.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-blood-025.b045a0cf450ca681cbd773ae9eccc3c06f6937558ff1ba8e6c63d5080b38695d.png",
+    "type": "image/png",
+    "size": 914472,
+    "sha256": "b045a0cf450ca681cbd773ae9eccc3c06f6937558ff1ba8e6c63d5080b38695d"
+  },
+  "gothic-valentines-blood-050.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-blood-050.71e7d6eb6d68e8ed8191b623978051375ef39cfdedf8a002753aa79794ba7935.png",
+    "type": "image/png",
+    "size": 804378,
+    "sha256": "71e7d6eb6d68e8ed8191b623978051375ef39cfdedf8a002753aa79794ba7935"
+  },
+  "gothic-valentines-blood-075.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-blood-075.3f59e22964e2e599a85a96d27ca089b3d873ee75c2701631b2a0ea39a18ef54d.png",
+    "type": "image/png",
+    "size": 821195,
+    "sha256": "3f59e22964e2e599a85a96d27ca089b3d873ee75c2701631b2a0ea39a18ef54d"
+  },
+  "gothic-valentines-blood-100.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-blood-100.9670a48f08016aac00b3452d9ceea0bd67cf95c7ce51f06d837b691a759b1d33.png",
+    "type": "image/png",
+    "size": 452111,
+    "sha256": "9670a48f08016aac00b3452d9ceea0bd67cf95c7ce51f06d837b691a759b1d33"
+  },
+  "gothic-valentines-divider-left.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-divider-left.88ea1b7c5cb0efd429efa4b0c17bb5d4313fd24bf1fd9049b086d0d94578e46a.png",
+    "type": "image/png",
+    "size": 1416332,
+    "sha256": "88ea1b7c5cb0efd429efa4b0c17bb5d4313fd24bf1fd9049b086d0d94578e46a"
+  },
+  "gothic-valentines-divider-middle.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-divider-middle.322ce1a70a90f9ca70e1ecf866a554a5ac49b937cac04ecf99d5dca2678784a8.png",
+    "type": "image/png",
+    "size": 897483,
+    "sha256": "322ce1a70a90f9ca70e1ecf866a554a5ac49b937cac04ecf99d5dca2678784a8"
+  },
+  "gothic-valentines-divider-right.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-divider-right.82868fd6c7163b169fb00a60958078586edd36700aa27937e8eec8cb11358ec2.png",
+    "type": "image/png",
+    "size": 1313545,
+    "sha256": "82868fd6c7163b169fb00a60958078586edd36700aa27937e8eec8cb11358ec2"
+  },
+  "gothic-valentines-frame.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-frame.f767495f5121ea21e77c3b3725f8fa245fb415278ce39fd43d2540bd1dd07f25.png",
+    "type": "image/png",
+    "size": 1170925,
+    "sha256": "f767495f5121ea21e77c3b3725f8fa245fb415278ce39fd43d2540bd1dd07f25"
+  },
+  "gothic-valentines-panel-crimson.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-panel-crimson.44fc43700f6fe1b57409556faaea91ec29b398a80505aba728cd67645a56b2c1.png",
+    "type": "image/png",
+    "size": 1695096,
+    "sha256": "44fc43700f6fe1b57409556faaea91ec29b398a80505aba728cd67645a56b2c1"
+  },
+  "gothic-valentines-panel-damask.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-panel-damask.776a87d8e7afbc05ddae021448b11e4fec243087f229847d8461426d47e70f2a.png",
+    "type": "image/png",
+    "size": 2255203,
+    "sha256": "776a87d8e7afbc05ddae021448b11e4fec243087f229847d8461426d47e70f2a"
+  },
+  "gothic-valentines-panel-smoke.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-panel-smoke.0c0836f8c51f56729b307fb1cec25a751d2487327bdc45fe437f63acb76d3fdd.png",
+    "type": "image/png",
+    "size": 1672996,
+    "sha256": "0c0836f8c51f56729b307fb1cec25a751d2487327bdc45fe437f63acb76d3fdd"
+  },
+  "gothic-valentines-rose-corner.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-rose-corner.be926aa8f1666bcee1c291d3e4986b0a06edc43582e72375413649ea29b90723.png",
+    "type": "image/png",
+    "size": 786444,
+    "sha256": "be926aa8f1666bcee1c291d3e4986b0a06edc43582e72375413649ea29b90723"
+  },
+  "gothic-valentines-rose-icon.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-rose-icon.26118ec55307d2dea1c836e3a79fceecce9edd0853a64e4d704b62e6bf54e99e.png",
+    "type": "image/png",
+    "size": 92634,
+    "sha256": "26118ec55307d2dea1c836e3a79fceecce9edd0853a64e4d704b62e6bf54e99e"
+  },
+  "gothic-valentines-roses-004.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-roses-004.79251f710355234648f970cacf8f85f9971b8bc3c385cf37f0190d36862bc7ac.png",
+    "type": "image/png",
+    "size": 1981356,
+    "sha256": "79251f710355234648f970cacf8f85f9971b8bc3c385cf37f0190d36862bc7ac"
+  },
+  "gothic-valentines-roses-025.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-roses-025.4e2370ecf7c11cd48242a70775e7d9b3b61c7dae67cf77929fc4dea9c0409513.png",
+    "type": "image/png",
+    "size": 2008308,
+    "sha256": "4e2370ecf7c11cd48242a70775e7d9b3b61c7dae67cf77929fc4dea9c0409513"
+  },
+  "gothic-valentines-roses-050.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-roses-050.98c0266db8d9a775671ace83515f76e80f39eacb6dfb9ae7d85880586da8ac37.png",
+    "type": "image/png",
+    "size": 1909432,
+    "sha256": "98c0266db8d9a775671ace83515f76e80f39eacb6dfb9ae7d85880586da8ac37"
+  },
+  "gothic-valentines-roses-075.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-roses-075.b085cd134b18f696fa7f54ba00992ccb553b4603b9737385da82d683d1a3dd0b.png",
+    "type": "image/png",
+    "size": 1844362,
+    "sha256": "b085cd134b18f696fa7f54ba00992ccb553b4603b9737385da82d683d1a3dd0b"
+  },
+  "gothic-valentines-roses-100.png": {
+    "key": "assets/themes/gothic-valentines/gothic-valentines-roses-100.a4b45be33c42ccc74a89de2cd66497169f62370a464d580c41ef6eabcda99374.png",
+    "type": "image/png",
+    "size": 1885200,
+    "sha256": "a4b45be33c42ccc74a89de2cd66497169f62370a464d580c41ef6eabcda99374"
+  },
+  "halloween-2026-addiction-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-addiction-v2.9de4fc3e54b6c761c76364695224b3737446d1a675d9901600e3943de1546bf9.webp",
+    "type": "image/webp",
+    "size": 55598,
+    "sha256": "9de4fc3e54b6c761c76364695224b3737446d1a675d9901600e3943de1546bf9"
+  },
+  "halloween-2026-booster-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-booster-v2.f323c71d2ef26d3ae0933502bba16323ee28fcf02f4e413b57c324f6f4036639.webp",
+    "type": "image/webp",
+    "size": 26168,
+    "sha256": "f323c71d2ef26d3ae0933502bba16323ee28fcf02f4e413b57c324f6f4036639"
+  },
+  "halloween-2026-brand.png": {
+    "key": "assets/themes/halloween-2026/halloween-2026-brand.df5bfe2e3e2e07ec0b05b86e3619e79ce0962e32b2ce29dc696a6929e669e0cd.png",
+    "type": "image/png",
+    "size": 94034,
+    "sha256": "df5bfe2e3e2e07ec0b05b86e3619e79ce0962e32b2ce29dc696a6929e669e0cd"
+  },
+  "halloween-2026-casino-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-casino-v2.f28513ebe0f93b6095cb3fb16ee10971e0366253899c3e95477f5c2b9b012bae.webp",
+    "type": "image/webp",
+    "size": 50484,
+    "sha256": "f28513ebe0f93b6095cb3fb16ee10971e0366253899c3e95477f5c2b9b012bae"
+  },
+  "halloween-2026-chat.png": {
+    "key": "assets/themes/halloween-2026/halloween-2026-chat.759ae7fa1a26d1d561c8603a05c3d4ff5c3d33c8a4dff9f63dfb5630b6ddf746.png",
+    "type": "image/png",
+    "size": 94482,
+    "sha256": "759ae7fa1a26d1d561c8603a05c3d4ff5c3d33c8a4dff9f63dfb5630b6ddf746"
+  },
+  "halloween-2026-drug-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-drug-v2.7a27d2a9b3616f81b6d36e3edf8fac05b3605de4637cdbf35351840bb6ffebc7.webp",
+    "type": "image/webp",
+    "size": 51016,
+    "sha256": "7a27d2a9b3616f81b6d36e3edf8fac05b3605de4637cdbf35351840bb6ffebc7"
+  },
+  "halloween-2026-education-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-education-v2.6a49f7cbb9b19289d7e8dd91c32095e51200d751f317901ba01c78198f52d1f3.webp",
+    "type": "image/webp",
+    "size": 52230,
+    "sha256": "6a49f7cbb9b19289d7e8dd91c32095e51200d751f317901ba01c78198f52d1f3"
+  },
+  "halloween-2026-flight-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-flight-v2.5c79303f907041f159ea5ddc459f0dfad21be322d4cb64f1c13c9047238409cf.webp",
+    "type": "image/webp",
+    "size": 43114,
+    "sha256": "5c79303f907041f159ea5ddc459f0dfad21be322d4cb64f1c13c9047238409cf"
+  },
+  "halloween-2026-haunted-background-v1.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-haunted-background-v1.86feeade97ef9c0fb37220980e3e16bb1e9e9cd0f0b4b791910ebf9f4fff7dfb.webp",
+    "type": "image/webp",
+    "size": 278892,
+    "sha256": "86feeade97ef9c0fb37220980e3e16bb1e9e9cd0f0b4b791910ebf9f4fff7dfb"
+  },
+  "halloween-2026-icons.png": {
+    "key": "assets/themes/halloween-2026/halloween-2026-icons.1a23330668f543ffe1e7a028862df9fc188ccf4ca48fce42f2ae7287edf4a5d2.png",
+    "type": "image/png",
+    "size": 146634,
+    "sha256": "1a23330668f543ffe1e7a028862df9fc188ccf4ca48fce42f2ae7287edf4a5d2"
+  },
+  "halloween-2026-market-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-market-v2.b5a5d19ca711bfe3b24927801065b22e4c7af5f9089290bd0d6ad7211bee7661.webp",
+    "type": "image/webp",
+    "size": 48502,
+    "sha256": "b5a5d19ca711bfe3b24927801065b22e4c7af5f9089290bd0d6ad7211bee7661"
+  },
+  "halloween-2026-medical-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-medical-v2.47dab5252de6a1e6666ab7450dbb9e63bbaead1811ae3539b3e92ccc40a69192.webp",
+    "type": "image/webp",
+    "size": 31462,
+    "sha256": "47dab5252de6a1e6666ab7450dbb9e63bbaead1811ae3539b3e92ccc40a69192"
+  },
+  "halloween-2026-oc-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-oc-v2.50357be622b693d98420783bbb59dcbb42f84b6cbde3243bca1e7ebd61c658f5.webp",
+    "type": "image/webp",
+    "size": 53400,
+    "sha256": "50357be622b693d98420783bbb59dcbb42f84b6cbde3243bca1e7ebd61c658f5"
+  },
+  "halloween-2026-racing-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-racing-v2.400f5c3e416835f2306d44dddbb918fed9265dc6c002bd4570a113f6621d4f36.webp",
+    "type": "image/webp",
+    "size": 39188,
+    "sha256": "400f5c3e416835f2306d44dddbb918fed9265dc6c002bd4570a113f6621d4f36"
+  },
+  "halloween-2026-shopping-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-shopping-v2.672d62677d70ed144b42377d33fed4be831e10ddb94842cfe1e64437c728f37e.webp",
+    "type": "image/webp",
+    "size": 53546,
+    "sha256": "672d62677d70ed144b42377d33fed4be831e10ddb94842cfe1e64437c728f37e"
+  },
+  "halloween-2026-silver-frame-v1.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-silver-frame-v1.3ed280a56ba3e1e0a5e6090994e473cb08679654ca1f7d058814fbe5f121063e.webp",
+    "type": "image/webp",
+    "size": 127910,
+    "sha256": "3ed280a56ba3e1e0a5e6090994e473cb08679654ca1f7d058814fbe5f121063e"
+  },
+  "halloween-2026-stocks-v2.webp": {
+    "key": "assets/themes/halloween-2026/halloween-2026-stocks-v2.21c8303772bf3cf062ed931aff66a8e208b93988ccf9a8f4c1e5d9bafb8d4fdd.webp",
+    "type": "image/webp",
+    "size": 40606,
+    "sha256": "21c8303772bf3cf062ed931aff66a8e208b93988ccf9a8f4c1e5d9bafb8d4fdd"
+  }
+}

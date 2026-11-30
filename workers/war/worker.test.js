@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -303,4 +304,25 @@ test('serves the full bundled catalog when the R2 copy is unavailable or mismatc
     assert.equal(data.catalog.revision, JSON.parse(themeCatalogText).revision);
     assert.ok(data.catalog.themes.some(theme => theme.id === 'gothic-valentines'));
   }
+});
+
+
+test('serves only approved theme artwork from the existing private catalog bucket', async () => {
+  const filename = 'halloween-2026-brand.png';
+  const bytes = await readFile(new URL(`../../themes/assets/${filename}`, import.meta.url));
+  const hash = crypto.createHash('sha256').update(bytes).digest('hex');
+  const env = { THEME_CATALOG_ASSETS: {
+    async get(key) {
+      assert.equal(key, `assets/themes/halloween-2026/halloween-2026-brand.${hash}.png`);
+      return { size:bytes.byteLength, arrayBuffer:async () => bytes };
+    }
+  } };
+  const url = `https://worker.example/api/assets/themes/${filename}`;
+  const response = await requestProof({}, env, url);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Content-Type'), 'image/png');
+  assert.equal(response.headers.get('Cache-Control'), 'public, max-age=3600');
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes);
+  assert.equal((await requestProof({}, {}, url)).status, 503);
+  assert.equal((await requestProof({}, env, url.replace(filename, 'jack-o-slink.webp'))).status, 404);
 });
