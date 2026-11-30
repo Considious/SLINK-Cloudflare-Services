@@ -11,7 +11,6 @@ const webhookPath = '/v1/pda-build/github';
 const controlPath = '/v1/pda-build';
 const statePath = channel => 'pda/control/' + channel + '.json';
 const objectPath = (release, file) => 'pda/releases/' + release + '/' + file;
-const stableInstallerFallback = 'https://raw.githubusercontent.com/Considious/Torn-Scripts/main/SLINK-PDA/SLINK_PDA_Dashboard.user.js';
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 
 class PdaRequestError extends Error {
@@ -189,26 +188,6 @@ async function storeImmutable(bucket, release, name, text) {
   return stored.uploaded;
 }
 
-async function fallbackInstaller(request) {
-  try {
-    const upstream = await fetch(stableInstallerFallback, {
-      redirect: 'manual', signal: AbortSignal.timeout(5000),
-    });
-    if (!upstream.ok) return null;
-    const source = await upstream.text();
-    if (!source.startsWith('// ==UserScript==') || !/^\/\/ @name\s+SLINK PDA Dashboard\s*$/m.test(source) ||
-        !source.includes('// ==/UserScript==')) return null;
-    return new Response(request.method === 'HEAD' ? null : source, { headers: {
-      'Content-Type': 'text/javascript; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'Access-Control-Allow-Origin': '*',
-      'X-Content-Type-Options': 'nosniff',
-    } });
-  } catch {
-    return null;
-  }
-}
-
 async function publish(request, bucket, channel) {
   const { commit, manifest, files } = parseJson(await readBody(request, 8 * 1024 * 1024)) || {};
   if (!commitPattern.test(commit || '') || manifest?.mode !== 'compiled' || manifest.schema !== 1 ||
@@ -274,9 +253,10 @@ async function serve(request, pathname, bucket) {
   if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'Use GET or HEAD for PDA files.' }, 405);
   const channelPath = pathname.match(/^\/pda\/(preview\/)?(dashboard\.user\.js|manifest\.json)$/);
   const immutablePath = pathname.match(/^\/pda\/(?:preview\/)?releases\/(sha256-[a-f0-9]{64})\/([^/]+)$/);
-  let release, file;
+  let release, file, channelState;
   if (channelPath) {
-    release = (await stateFor(bucket, channelPath[1] ? 'preview' : 'stable')).active?.release;
+    channelState = await stateFor(bucket, channelPath[1] ? 'preview' : 'stable');
+    release = channelState.active?.release;
     file = channelPath[2];
   } else if (immutablePath && filePattern.test(immutablePath[2])) {
     [, release, file] = immutablePath;
@@ -289,15 +269,14 @@ async function serve(request, pathname, bucket) {
     }
     if (!await bucket.head(objectPath(release, 'manifest.json'))) release = null;
   }
-  const object = release && await bucket.get(objectPath(release, file));
+  let object = release && await bucket.get(objectPath(release, file));
   if (!object) {
-    // A first-time installer request can arrive before the first stable R2 release
-    // is activated. Serve the authored, installable script during that gap.
-    if (channelPath && !channelPath[1] && file === 'dashboard.user.js') {
-      const fallback = await fallbackInstaller(request);
-      if (fallback) return fallback;
+    // Keep a prior Cloudflare release usable if an active release object is missing.
+    const previous = channelPath && channelState?.active?.previous;
+    if (previous) {
+      object = await bucket.get(objectPath(previous, file));
     }
-    return json({ error: 'PDA distribution file is not published.' }, 404);
+    if (!object) return json({ error: 'PDA distribution file is not published.' }, 404);
   }
   const response = new Response(request.method === 'HEAD' ? null : object.body, { headers: {
     'Content-Type': file === 'manifest.json' ? 'application/json; charset=utf-8' :
