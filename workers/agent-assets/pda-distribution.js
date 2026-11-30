@@ -253,10 +253,9 @@ async function serve(request, pathname, bucket) {
   if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'Use GET or HEAD for PDA files.' }, 405);
   const channelPath = pathname.match(/^\/pda\/(preview\/)?(dashboard\.user\.js|manifest\.json)$/);
   const immutablePath = pathname.match(/^\/pda\/(?:preview\/)?releases\/(sha256-[a-f0-9]{64})\/([^/]+)$/);
-  let release, file, channelState;
+  let release, file;
   if (channelPath) {
-    channelState = await stateFor(bucket, channelPath[1] ? 'preview' : 'stable');
-    release = channelState.active?.release;
+    release = (await stateFor(bucket, channelPath[1] ? 'preview' : 'stable')).active?.release;
     file = channelPath[2];
   } else if (immutablePath && filePattern.test(immutablePath[2])) {
     [, release, file] = immutablePath;
@@ -269,15 +268,8 @@ async function serve(request, pathname, bucket) {
     }
     if (!await bucket.head(objectPath(release, 'manifest.json'))) release = null;
   }
-  let object = release && await bucket.get(objectPath(release, file));
-  if (!object) {
-    // Keep a prior Cloudflare release usable if an active release object is missing.
-    const previous = channelPath && channelState?.active?.previous;
-    if (previous) {
-      object = await bucket.get(objectPath(previous, file));
-    }
-    if (!object) return json({ error: 'PDA distribution file is not published.' }, 404);
-  }
+  const object = release && await bucket.get(objectPath(release, file));
+  if (!object) return json({ error: 'PDA distribution file is not published.' }, 404);
   const response = new Response(request.method === 'HEAD' ? null : object.body, { headers: {
     'Content-Type': file === 'manifest.json' ? 'application/json; charset=utf-8' :
       file === 'dashboard.user.js' ? 'text/javascript; charset=utf-8' : 'text/plain; charset=utf-8',
