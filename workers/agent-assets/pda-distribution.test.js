@@ -15,8 +15,10 @@ const sha = text => createHash('sha256').update(text).digest('hex');
 function storage() {
   const keys = new Map();
   let seq = 0;
+  let headRequests = 0;
   return {
     keys,
+    get headRequests() { return headRequests; },
     fail: null,
     async put(key, text, options = {}) {
       if (key === this.fail) throw Error('fixture write interrupted');
@@ -32,7 +34,7 @@ function storage() {
       return object;
     },
     async get(key) { return keys.get(key) || null; },
-    async head(key) { return keys.get(key) || null; },
+    async head(key) { headRequests++; return keys.get(key) || null; },
   };
 }
 
@@ -146,4 +148,43 @@ test('publishes immutable verified files, keeps channels independent and blocks 
   assert.equal((await (await f.auth('/v1/pda-build/publish/stable', next)).json()).published, true);
   assert.equal((await (await f.call('/pda/manifest.json')).json()).sourceCommit, C);
   assert.equal((await f.call('/pda/releases/' + stable.manifest.releaseId + '/runtime-1.min.js.part')).status, 200);
+});
+
+test('public distribution responses expose CORS headers on HTTP errors', async t => {
+  const f = fixture(t);
+  const missing = await f.call('/pda/manifest.json');
+  assert.equal(missing.status, 404);
+  assert.equal(missing.headers.get('Access-Control-Allow-Origin'), '*');
+  assert.equal(missing.headers.get('Access-Control-Allow-Methods'), 'GET, HEAD, OPTIONS');
+  const method = await f.call('/pda/manifest.json', { method: 'POST' });
+  assert.equal(method.status, 405);
+  assert.equal(method.headers.get('Access-Control-Allow-Origin'), '*');
+  const unavailable = await worker.fetch(new Request(origin + '/pda/manifest.json'), {});
+  assert.equal(unavailable.status, 503);
+  assert.equal(unavailable.headers.get('Access-Control-Allow-Origin'), '*');
+  const protectedError = await f.call('/v1/pda-build/jobs');
+  assert.equal(protectedError.headers.get('Access-Control-Allow-Origin'), null);
+});
+
+test('successful immutable bundles are served from edge cache after publication verification', async t => {
+  const previous = globalThis.caches;
+  const entries = new Map();
+  globalThis.caches = { default: {
+    async match(request) { return entries.get(request.url)?.clone() || null; },
+    async put(request, response) { entries.set(request.url, response); },
+  } };
+  try {
+    const f = fixture(t);
+    const built = release(B);
+    await f.push();
+    assert.equal((await f.auth('/v1/pda-build/publish/stable', built)).status, 200);
+    const url = '/pda/releases/' + built.manifest.releaseId + '/runtime-1.min.js.part';
+    assert.equal((await f.call(url)).status, 200);
+    assert.equal(f.bucket.headRequests, 1, 'The first cache miss must check the immutable release manifest in R2');
+    assert.equal((await f.call(url)).status, 200);
+    assert.equal(f.bucket.headRequests, 1, 'A cached success should avoid another R2 existence check');
+  } finally {
+    if (previous === undefined) delete globalThis.caches;
+    else globalThis.caches = previous;
+  }
 });

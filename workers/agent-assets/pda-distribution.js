@@ -259,11 +259,18 @@ async function serve(request, pathname, bucket) {
     file = channelPath[2];
   } else if (immutablePath && filePattern.test(immutablePath[2])) {
     [, release, file] = immutablePath;
+    // Immutable public releases are safe to cache at the edge. Check a cached
+    // success before consulting R2; misses still pass the publication check.
+    const edgeCache = globalThis.caches?.default;
+    if (edgeCache) {
+      const cached = await edgeCache.match(request);
+      if (cached) return cached;
+    }
     if (!await bucket.head(objectPath(release, 'manifest.json'))) release = null;
   }
   const object = release && await bucket.get(objectPath(release, file));
   if (!object) return json({ error: 'PDA distribution file is not published.' }, 404);
-  return new Response(request.method === 'HEAD' ? null : object.body, { headers: {
+  const response = new Response(request.method === 'HEAD' ? null : object.body, { headers: {
     'Content-Type': file === 'manifest.json' ? 'application/json; charset=utf-8' :
       file === 'dashboard.user.js' ? 'text/javascript; charset=utf-8' : 'text/plain; charset=utf-8',
     'Cache-Control': immutablePath ? 'public, max-age=31536000, immutable' : 'no-cache',
@@ -271,18 +278,38 @@ async function serve(request, pathname, bucket) {
     'X-Content-Type-Options': 'nosniff',
     ETag: object.httpEtag,
   } });
+  if (immutablePath && request.method === 'GET' && globalThis.caches?.default) {
+    try { await globalThis.caches.default.put(request, response.clone()); } catch { /* edge caching is an optimization */ }
+  }
+  return response;
+}
+
+function publicDistributionCors(response) {
+  const headers = new Headers(response.headers);
+  headers.set('Access-Control-Allow-Origin', '*');
+  headers.set('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+  headers.set('Access-Control-Allow-Headers', 'Content-Type');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 export async function pdaDistribution(request, url, env) {
   if (!(url.pathname.startsWith('/pda/') || url.pathname.startsWith(controlPath + '/'))) return null;
-  if (!env.GRAPHICS_ASSETS) return json({ error: 'PDA distribution storage is unavailable.' }, 503);
+  if (!env.GRAPHICS_ASSETS) {
+    const response = json({ error: 'PDA distribution storage is unavailable.' }, 503);
+    return url.pathname.startsWith('/pda/') ? publicDistributionCors(response) : response;
+  }
   try {
     if (url.pathname === webhookPath) return await onGithubPush(request, env);
     if (url.pathname.startsWith(controlPath + '/')) return await control(request, url.pathname, env);
-    return await serve(request, url.pathname, env.GRAPHICS_ASSETS);
+    const response = await serve(request, url.pathname, env.GRAPHICS_ASSETS);
+    return publicDistributionCors(response);
   } catch (error) {
-    if (error instanceof PdaRequestError) return json({ error: error.message }, error.status);
+    if (error instanceof PdaRequestError) {
+      const response = json({ error: error.message }, error.status);
+      return url.pathname.startsWith('/pda/') ? publicDistributionCors(response) : response;
+    }
     console.error('SLINK PDA distribution operation failed', { path: url.pathname });
-    return json({ error: 'PDA distribution operation failed. Inspect Worker logs and retry.' }, 502);
+    const response = json({ error: 'PDA distribution operation failed. Inspect Worker logs and retry.' }, 502);
+    return url.pathname.startsWith('/pda/') ? publicDistributionCors(response) : response;
   }
 }
