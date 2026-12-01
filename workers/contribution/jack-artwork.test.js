@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { JACK_ARTWORK_PATH, serveJackArtwork } from './jack-artwork.js';
+import { GOBFATHER_ARTWORK_PATH, JACK_ARTWORK_PATH, serveJackArtwork } from './jack-artwork.js';
 
 const key = 'jack-o-slink-idle.4ee8f4e8cfc57dc25a9f3dd84c8e530c932f5e8b05d4cb6befd77c781f49b7ec.webp';
 const hash = '4ee8f4e8cfc57dc25a9f3dd84c8e530c932f5e8b05d4cb6befd77c781f49b7ec';
@@ -60,4 +60,26 @@ test('PDA can read the same private artwork as text through its mobile bridge', 
   assert.equal(response.status,200);
   assert.equal(response.headers.get('Cache-Control'),'private, no-store');
   assert.deepEqual(Buffer.from((await response.json()).image,'base64'),Buffer.from(bytes));
+});
+
+test('GobFather sprites require Candy Cartel or admin and use the private pack namespace', async ()=>{
+  const key="assets/companions/gobfather/hat-tip-idle.c49d8bfa75b8b7fee4aab6c379c04d5b1bcd29a517fd69c707e643a4fb7d4880.webp", hash="c49d8bfa75b8b7fee4aab6c379c04d5b1bcd29a517fd69c707e643a4fb7d4880", size=92864;
+  const url=new URL('https://artwork.example'+GOBFATHER_ARTWORK_PATH+key.split('/').at(-1)+'?encoding=base64');
+  let reads=0;
+  const env={GRAPHICS_ASSETS:{async get(requested){
+    reads++;assert.equal(requested,key);
+    return {size,customMetadata:{sha256:hash},arrayBuffer:async()=>new Uint8Array(size).buffer};
+  }}};
+  const serve=scope=>serveJackArtwork(new Request(url),url,env,{
+    permissionSession:async()=>({user_id:7}),loadPermissions:async()=>({scope}),
+    hasScope:(permissions,value)=>permissions.scope===value,json:(data,status)=>Response.json(data,{status})
+  });
+  assert.equal((await serve('slink.theme.halloween')).status,403);
+  assert.equal(reads,0);
+  for(const scope of ['slink.theme.candy-cartel','admin.*']){
+    const result=await serve(scope);
+    assert.equal(result.status,200);
+    assert.equal(result.headers.get('Cache-Control'),'private, no-store');
+    assert.equal(Buffer.from((await result.json()).image,'base64').length,size);
+  }
 });
