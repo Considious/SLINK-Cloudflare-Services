@@ -47,6 +47,7 @@ export async function validateStickerCatalog(value,bucket){
 export async function serveStickerAsset(request,url,bucket){
   const headers=new Headers({
     'Access-Control-Allow-Origin':'*',
+    'Access-Control-Allow-Methods':'GET, HEAD, OPTIONS',
     'Cross-Origin-Resource-Policy':'cross-origin',
     'X-Content-Type-Options':'nosniff',
     'Cache-Control':'no-store'
@@ -54,8 +55,9 @@ export async function serveStickerAsset(request,url,bucket){
   const key=url.pathname.slice('/api/'.length);
   const catalog=key===stickerCatalogKey, image=stickerKeyPattern.exec(key);
   if((!catalog&&!image)||url.search)return new Response(null,{status:404,headers});
+  if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
   if(!['GET','HEAD'].includes(request.method)){
-    headers.set('Allow','GET, HEAD');return new Response(null,{status:405,headers});
+    headers.set('Allow','GET, HEAD, OPTIONS');return new Response(null,{status:405,headers});
   }
   if(!bucket)return new Response(null,{status:503,headers});
   let object;

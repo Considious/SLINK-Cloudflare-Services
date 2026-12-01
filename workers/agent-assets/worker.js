@@ -1,3 +1,4 @@
+import { servePublicAsset } from './public-assets.js';
 import { stickerKeyPattern, stickerCatalogKey, validateStickerCatalog } from '../sticker-assets.js';
 import { artworkWorkflowError } from './github-identity.js';
 import { researchFetch } from './research.js';
@@ -122,6 +123,7 @@ export default {
     if (pda) return pda;
     if (url.pathname.startsWith(DOWNLOAD_ROUTE)) return downloadResearchExport(request, env);
     if (url.pathname === '/v1/research' || url.pathname.startsWith('/v1/research/')) return researchFetch(request, env);
+    if (url.pathname.startsWith('/api/assets/')) return servePublicAsset(request, url, undefined, env.GRAPHICS_ASSETS);
     const isAsset = url.pathname.startsWith('/v1/assets/');
     const isHealth = url.pathname === '/v1/health';
     const isStickerCatalog = url.pathname === '/v1/stickers/catalog';

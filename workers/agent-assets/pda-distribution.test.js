@@ -150,6 +150,23 @@ test('publishes immutable verified files, keeps channels independent and blocks 
   assert.equal((await f.call('/pda/releases/' + stable.manifest.releaseId + '/runtime-1.min.js.part')).status, 200);
 });
 
+test('public PDA routes answer CORS preflight without publishing files or exposing build controls', async t => {
+  const f = fixture(t);
+  for (const path of ['/pda/manifest.json', '/pda/preview/dashboard.user.js',
+    '/pda/releases/sha256-' + 'a'.repeat(64) + '/runtime-1.min.js.part']) {
+    const response = await f.call(path, { method: 'OPTIONS', headers: {
+      Origin: 'https://www.torn.com', 'Access-Control-Request-Method': 'GET',
+    } });
+    assert.equal(response.status, 204);
+    assert.equal(response.headers.get('Access-Control-Allow-Origin'), '*');
+    assert.equal(response.headers.get('Access-Control-Allow-Methods'), 'GET, HEAD, OPTIONS');
+    assert.equal(await response.text(), '');
+  }
+  const protectedResponse = await f.call('/v1/pda-build/jobs', { method: 'OPTIONS' });
+  assert.notEqual(protectedResponse.status, 204);
+  assert.equal(protectedResponse.headers.get('Access-Control-Allow-Origin'), null);
+});
+
 test('public distribution responses expose CORS headers on HTTP errors', async t => {
   const f = fixture(t);
   const missing = await f.call('/pda/manifest.json');

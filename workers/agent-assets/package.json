@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test worker.test.js github-identity.test.js research.test.js research-workflow.test.js pda-distribution.test.js",
+    "test": "node --test worker.test.js github-identity.test.js research.test.js research-workflow.test.js pda-distribution.test.js public-assets.test.js",
     "build": "npm test && node pda-build.mjs",
     "upload": "node upload.mjs"
   }

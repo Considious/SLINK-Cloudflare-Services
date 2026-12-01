@@ -250,9 +250,12 @@ async function control(request, pathname, env) {
 }
 
 async function serve(request, pathname, bucket) {
-  if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'Use GET or HEAD for PDA files.' }, 405);
   const channelPath = pathname.match(/^\/pda\/(preview\/)?(dashboard\.user\.js|manifest\.json)$/);
   const immutablePath = pathname.match(/^\/pda\/(?:preview\/)?releases\/(sha256-[a-f0-9]{64})\/([^/]+)$/);
+  if (request.method === 'OPTIONS' && (channelPath || immutablePath && filePattern.test(immutablePath[2]))) {
+    return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+  }
+  if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'Use GET, HEAD or OPTIONS for PDA files.' }, 405);
   let release, file;
   if (channelPath) {
     release = (await stateFor(bucket, channelPath[1] ? 'preview' : 'stable')).active?.release;

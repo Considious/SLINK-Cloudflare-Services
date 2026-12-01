@@ -1,0 +1,146 @@
+{
+  "themes/candy-cartel-addiction.webp": {
+    "key": "assets/themes/pda/candy-cartel-addiction.03f38c4582e9e1879faed4dda3b7bb41f3b3ec6a1ec870ef4e58d7772c674689.webp",
+    "type": "image/webp",
+    "size": 170074,
+    "sha256": "03f38c4582e9e1879faed4dda3b7bb41f3b3ec6a1ec870ef4e58d7772c674689"
+  },
+  "themes/candy-cartel-bg-16x9.webp": {
+    "key": "assets/themes/pda/candy-cartel-bg-16x9.8f11c5c8daafd3ee99f0ef326b19574a2221dd9a0148b1d3a74f966296651b37.webp",
+    "type": "image/webp",
+    "size": 387394,
+    "sha256": "8f11c5c8daafd3ee99f0ef326b19574a2221dd9a0148b1d3a74f966296651b37"
+  },
+  "themes/candy-cartel-bg-4x3.webp": {
+    "key": "assets/themes/pda/candy-cartel-bg-4x3.7f71ec64991e8fe40009a6359be895aba6571b87b78c23c95db61cfb6b95ea0b.webp",
+    "type": "image/webp",
+    "size": 388320,
+    "sha256": "7f71ec64991e8fe40009a6359be895aba6571b87b78c23c95db61cfb6b95ea0b"
+  },
+  "themes/candy-cartel-bg-portrait.webp": {
+    "key": "assets/themes/pda/candy-cartel-bg-portrait.23d787d9a62f92187fa667127819b6f6b055d7808df89179b254b6aa28308e04.webp",
+    "type": "image/webp",
+    "size": 467726,
+    "sha256": "23d787d9a62f92187fa667127819b6f6b055d7808df89179b254b6aa28308e04"
+  },
+  "themes/candy-cartel-booster.webp": {
+    "key": "assets/themes/pda/candy-cartel-booster.5ab430379c6ebdfe942cb413095a31af5faf60384e3ac34693cdaec5864bc2aa.webp",
+    "type": "image/webp",
+    "size": 142420,
+    "sha256": "5ab430379c6ebdfe942cb413095a31af5faf60384e3ac34693cdaec5864bc2aa"
+  },
+  "themes/candy-cartel-brand.webp": {
+    "key": "assets/themes/pda/candy-cartel-brand.f1b48eea92f34533da706ef3fb04092c34818df238d456515653427b3ab78da0.webp",
+    "type": "image/webp",
+    "size": 201494,
+    "sha256": "f1b48eea92f34533da706ef3fb04092c34818df238d456515653427b3ab78da0"
+  },
+  "themes/candy-cartel-button-chocolate-v2.webp": {
+    "key": "assets/themes/pda/candy-cartel-button-chocolate-v2.d35692859edcd7b5a6270e363e3cc091aaecf99354063798d0d6ca0734760a4d.webp",
+    "type": "image/webp",
+    "size": 33390,
+    "sha256": "d35692859edcd7b5a6270e363e3cc091aaecf99354063798d0d6ca0734760a4d"
+  },
+  "themes/candy-cartel-casino.webp": {
+    "key": "assets/themes/pda/candy-cartel-casino.c884c93a68d77de3ddb2fe220bdc9bee6837973f3b7023180bf9fcd641596de1.webp",
+    "type": "image/webp",
+    "size": 177678,
+    "sha256": "c884c93a68d77de3ddb2fe220bdc9bee6837973f3b7023180bf9fcd641596de1"
+  },
+  "themes/candy-cartel-chocolate-pool-tile.webp": {
+    "key": "assets/themes/pda/candy-cartel-chocolate-pool-tile.329bfcb434be0981b74bae810d00e2a48ffc8cce00fdced062ce4d37353d52b1.webp",
+    "type": "image/webp",
+    "size": 173486,
+    "sha256": "329bfcb434be0981b74bae810d00e2a48ffc8cce00fdced062ce4d37353d52b1"
+  },
+  "themes/candy-cartel-drug.webp": {
+    "key": "assets/themes/pda/candy-cartel-drug.71c83731152eee6e9d1cd1f0f02c2371ed54b85ad2e45255646c600ca53f09ad.webp",
+    "type": "image/webp",
+    "size": 168600,
+    "sha256": "71c83731152eee6e9d1cd1f0f02c2371ed54b85ad2e45255646c600ca53f09ad"
+  },
+  "themes/candy-cartel-education.webp": {
+    "key": "assets/themes/pda/candy-cartel-education.68b05f834bf303cfb02fdb4000642bd2d1150e46277c658aa95732b08756774d.webp",
+    "type": "image/webp",
+    "size": 199572,
+    "sha256": "68b05f834bf303cfb02fdb4000642bd2d1150e46277c658aa95732b08756774d"
+  },
+  "themes/candy-cartel-flight.webp": {
+    "key": "assets/themes/pda/candy-cartel-flight.cedcbe14028394842697db46b4fbbcd078b02066019e50b8f57c6e2506bf4d7f.webp",
+    "type": "image/webp",
+    "size": 197008,
+    "sha256": "cedcbe14028394842697db46b4fbbcd078b02066019e50b8f57c6e2506bf4d7f"
+  },
+  "themes/candy-cartel-frame-chocolate-v2.webp": {
+    "key": "assets/themes/pda/candy-cartel-frame-chocolate-v2.8f4efcfe14e92e55d8caa69626e81915b3ba7e6026c681471b7655f3719f5129.webp",
+    "type": "image/webp",
+    "size": 42744,
+    "sha256": "8f4efcfe14e92e55d8caa69626e81915b3ba7e6026c681471b7655f3719f5129"
+  },
+  "themes/candy-cartel-market.webp": {
+    "key": "assets/themes/pda/candy-cartel-market.a91ccc0b7b69e9b435f3c391bafe0d71ca3eace24afe7c273f68d049a56c6339.webp",
+    "type": "image/webp",
+    "size": 188154,
+    "sha256": "a91ccc0b7b69e9b435f3c391bafe0d71ca3eace24afe7c273f68d049a56c6339"
+  },
+  "themes/candy-cartel-medical.webp": {
+    "key": "assets/themes/pda/candy-cartel-medical.e786634414311f4a6ada306ee8f5841f2db24d5ca562bc2c1472df2283b1f7f2.webp",
+    "type": "image/webp",
+    "size": 142620,
+    "sha256": "e786634414311f4a6ada306ee8f5841f2db24d5ca562bc2c1472df2283b1f7f2"
+  },
+  "themes/candy-cartel-oc.webp": {
+    "key": "assets/themes/pda/candy-cartel-oc.88f2a3013c53779f68d1d22948f72756a028e5f83d6faabb2c22333e69045c2d.webp",
+    "type": "image/webp",
+    "size": 224894,
+    "sha256": "88f2a3013c53779f68d1d22948f72756a028e5f83d6faabb2c22333e69045c2d"
+  },
+  "themes/candy-cartel-racing.webp": {
+    "key": "assets/themes/pda/candy-cartel-racing.890f11b161225cf6108e83ca61fd4c771995aa0ac27e5ad9258e6a860673e378.webp",
+    "type": "image/webp",
+    "size": 202116,
+    "sha256": "890f11b161225cf6108e83ca61fd4c771995aa0ac27e5ad9258e6a860673e378"
+  },
+  "themes/candy-cartel-rail.webp": {
+    "key": "assets/themes/pda/candy-cartel-rail.66550d11bcf3a535e3d8670ecf6baba522900112529899a12e61c5d3a393afd6.webp",
+    "type": "image/webp",
+    "size": 81370,
+    "sha256": "66550d11bcf3a535e3d8670ecf6baba522900112529899a12e61c5d3a393afd6"
+  },
+  "themes/candy-cartel-shopping.webp": {
+    "key": "assets/themes/pda/candy-cartel-shopping.83d1b2f5fe15672132aa51c2a9fa87ccd1840ba4786a0a0f6d9544bf1a0b2ed2.webp",
+    "type": "image/webp",
+    "size": 223680,
+    "sha256": "83d1b2f5fe15672132aa51c2a9fa87ccd1840ba4786a0a0f6d9544bf1a0b2ed2"
+  },
+  "themes/candy-cartel-stocks.webp": {
+    "key": "assets/themes/pda/candy-cartel-stocks.a4593cfe8cee77c89a31532db25a74bff3b0d57b1878635f3bdc32e5b5be667c.webp",
+    "type": "image/webp",
+    "size": 181732,
+    "sha256": "a4593cfe8cee77c89a31532db25a74bff3b0d57b1878635f3bdc32e5b5be667c"
+  },
+  "themes/halloween-2026-haunted-background-scroll-v1.webp": {
+    "key": "assets/themes/pda/halloween-2026-haunted-background-scroll-v1.fab3d733116df4dc235f8daab590844601b587a8c6eb553af48b62754acc7d66.webp",
+    "type": "image/webp",
+    "size": 584462,
+    "sha256": "fab3d733116df4dc235f8daab590844601b587a8c6eb553af48b62754acc7d66"
+  },
+  "themes/halloween-2026-haunted-background-wide-v1.webp": {
+    "key": "assets/themes/pda/halloween-2026-haunted-background-wide-v1.37faac8ff4c1312a3a54076de1efbd7ebffa61efea4bccfa24c757a2987bf2f8.webp",
+    "type": "image/webp",
+    "size": 584404,
+    "sha256": "37faac8ff4c1312a3a54076de1efbd7ebffa61efea4bccfa24c757a2987bf2f8"
+  },
+  "companions/gobfather.webp": {
+    "key": "assets/companions/pda/gobfather.656386d2cd6e26bf52146aecd6a6fb5d26d8d30703780612ffd3466e2c27a2be.webp",
+    "type": "image/webp",
+    "size": 10212,
+    "sha256": "656386d2cd6e26bf52146aecd6a6fb5d26d8d30703780612ffd3466e2c27a2be"
+  },
+  "companions/jack-o-slink.webp": {
+    "key": "assets/companions/pda/jack-o-slink.9004d603417d5e220f6a9918321deebbf5054f447281589a7fae4363ccb1a21f.webp",
+    "type": "image/webp",
+    "size": 21348,
+    "sha256": "9004d603417d5e220f6a9918321deebbf5054f447281589a7fae4363ccb1a21f"
+  }
+}

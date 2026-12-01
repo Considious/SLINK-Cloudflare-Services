@@ -201,3 +201,33 @@ Provider errors are not automatically retried to avoid consuming API quotas.
 ### Export enrichment
 
 The existing TORNSTATS_API_KEY secret enables the faction spy lookup. Spy totals and dates are distinct from FFScouter estimates. The export retrieves up to six completed ranked wars and member scores, newest first, with the war order in Read me. A missing score is shown as an em dash, not a fabricated zero. If the only observed weapon is a Pillow, the export checks the next older distinct KAL loadout (up to eight eligible members per export to stay within the free Worker request budget). Historical selections are labeled and retain their own date. Provider failures are documented on Read me rather than preventing an otherwise valid export.
+
+## Public themes, stickers, and PDA artwork
+
+The public artwork surface on `assets.sharedliveintelligencenetwork.app` uses
+`/api/assets/theme-catalog.json`, `/api/assets/theme-packs/<theme>.json`,
+and immutable `/api/assets/files/<sha256>/<filename>` URLs. The worker ships
+the catalog from `themes/catalog.json`. Configure its Workers Build watch
+paths to include that file and `workers/sticker-assets.js`. War builds need
+only their War Worker inputs and no graphics bucket permissions. Remove
+`themes/catalog.json` from the War build watch paths if it was configured
+in the dashboard for the old publisher.
+
+Public paths are restricted to registered artwork and the public sticker
+namespace. The protected HD companion gateway retains its permissions.
+
+Deploy in this order:
+
+1. Verify supplemental files with
+   `node publish-pda-artwork.mjs /path/to/Torn-Scripts/SLINK-PDA`. Then run it
+   with `--publish` using the existing Wrangler account and graphics bucket.
+   This uploads 24 registered objects. Existing seasonal artwork and stickers
+   use their existing keys in the same bucket.
+2. Deploy the assets worker and verify the catalog, four manifests and their
+   immutable files, stickers, and companion previews.
+3. Publish PDA, the browser extension, and Theme Lab with the new host. Verify
+   the theme picker and sticker picker in the released clients. Verify PDA
+   first enable, retry, offline reuse, and inactive artwork removal on current
+   Android and iOS.
+4. Deploy the War Worker cleanup after the client and site releases. Its old
+   asset URLs are retired on that deployment.

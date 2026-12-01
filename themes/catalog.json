@@ -222,12 +222,12 @@
         "#75ff42"
       ],
       "assets": {
-        "background": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/halloween-2026-haunted-background-v1.webp",
-        "iconSheet": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/halloween-2026-icons.png",
+        "background": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/halloween-2026-haunted-background-v1.webp",
+        "iconSheet": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/halloween-2026-icons.png",
         "packaged": true,
-        "brandIcon": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/halloween-2026-brand.png",
-        "chatIcon": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/halloween-2026-chat.png",
-        "frame": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/halloween-2026-silver-frame-v1.webp"
+        "brandIcon": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/halloween-2026-brand.png",
+        "chatIcon": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/halloween-2026-chat.png",
+        "frame": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/halloween-2026-silver-frame-v1.webp"
       },
       "tokens": {
         "--slink-bg": "#08050f",
@@ -272,31 +272,31 @@
         "#f0e9d9"
       ],
       "assets": {
-        "background": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-background.png",
-        "brandIcon": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-rose-icon.png",
-        "chatIcon": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-rose-icon.png",
-        "frame": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-frame.png",
-        "roseCorner": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-rose-corner.png",
-        "badgeIvory": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-badge-ivory.svg",
-        "panelSmoke": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-panel-smoke.png",
-        "panelDamask": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-panel-damask.png",
-        "panelCrimson": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-panel-crimson.png",
-        "dividerLeft": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-divider-left.png",
-        "dividerMiddle": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-divider-middle.png",
-        "dividerRight": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-divider-right.png",
+        "background": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-background.png",
+        "brandIcon": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-rose-icon.png",
+        "chatIcon": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-rose-icon.png",
+        "frame": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-frame.png",
+        "roseCorner": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-rose-corner.png",
+        "badgeIvory": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-badge-ivory.png",
+        "panelSmoke": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-panel-smoke.png",
+        "panelDamask": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-panel-damask.png",
+        "panelCrimson": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-panel-crimson.png",
+        "dividerLeft": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-divider-left.png",
+        "dividerMiddle": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-divider-middle.png",
+        "dividerRight": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-divider-right.png",
         "healthRoses": {
-          "100": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-roses-100.png",
-          "075": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-roses-075.png",
-          "050": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-roses-050.png",
-          "025": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-roses-025.png",
-          "004": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-roses-004.png"
+          "100": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-roses-100.png",
+          "075": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-roses-075.png",
+          "050": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-roses-050.png",
+          "025": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-roses-025.png",
+          "004": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-roses-004.png"
         },
         "healthBlood": {
-          "100": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-blood-100.png",
-          "075": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-blood-075.png",
-          "050": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-blood-050.png",
-          "025": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-blood-025.png",
-          "004": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/gothic-valentines-blood-004.png"
+          "100": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-blood-100.png",
+          "075": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-blood-075.png",
+          "050": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-blood-050.png",
+          "025": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-blood-025.png",
+          "004": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/gothic-valentines-blood-004.png"
         },
         "packaged": true
       },
@@ -373,10 +373,10 @@
         "--slink-metal-dark": "#343f47"
       },
       "assets": {
-        "background": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/christmas2026-background.webp",
-        "brandIcon": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/christmas2026-brand.svg",
-        "chatIcon": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/christmas2026-brand.svg",
-        "frame": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/christmas2026-frame.webp",
+        "background": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/christmas2026-background.webp",
+        "brandIcon": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/christmas2026-brand.png",
+        "chatIcon": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/christmas2026-brand.png",
+        "frame": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/christmas2026-frame.webp",
         "packaged": true
       }
     },
@@ -422,10 +422,10 @@
         "--slink-metal-dark": "#715022"
       },
       "assets": {
-        "background": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/candy-cartel-background.webp",
-        "brandIcon": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/candy-cartel-brand.webp",
-        "chatIcon": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/candy-cartel-brand.webp",
-        "frame": "https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/candy-cartel-frame-chocolate-v2.webp",
+        "background": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/candy-cartel-background.webp",
+        "brandIcon": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/candy-cartel-brand.webp",
+        "chatIcon": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/candy-cartel-brand.webp",
+        "frame": "https://assets.sharedliveintelligencenetwork.app/api/assets/themes/candy-cartel-frame-chocolate-v2.webp",
         "packaged": true
       }
     }
