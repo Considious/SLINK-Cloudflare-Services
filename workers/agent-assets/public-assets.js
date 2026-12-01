@@ -1,5 +1,5 @@
 import { serveStickerAsset, stickerPublicPrefix } from '../sticker-assets.js';
-import catalog from '../../themes/catalog.json' with { type: 'json' };
+import sourceCatalog from '../../themes/catalog.json' with { type: 'json' };
 import pdaArtwork from './public-pda-artwork.json' with { type: 'json' };
 import publicThemeAssets from './public-theme-assets.json' with { type: 'json' };
 
@@ -14,6 +14,20 @@ const pdaAliases = Object.fromEntries(Object.entries(pdaArtwork).map(([name, ass
   '/api/assets/' + (name.startsWith('themes/') ? 'pda/' : '') + name, asset
 ]));
 const artwork = { ...themeAliases, ...pdaAliases };
+const publicOrigin = 'https://assets.sharedliveintelligencenetwork.app';
+const sourceArt = 'https://raw.githubusercontent.com/Considious/SLINK-Cloudflare-Services/main/themes/assets/';
+function catalogArtwork(value) {
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([name, asset]) => [name, catalogArtwork(asset)]));
+  }
+  if (typeof value !== 'string' || !value.startsWith(sourceArt)) return value;
+  const alias = '/api/assets/themes/' + value.slice(sourceArt.length).replace(/\.svg$/i, '.png');
+  if (!Object.hasOwn(themeAliases, alias)) throw new Error('Unregistered catalog artwork: ' + alias);
+  return publicOrigin + alias;
+}
+const catalog = { ...sourceCatalog, themes:sourceCatalog.themes.map(theme =>
+  theme.assets ? { ...theme, assets:catalogArtwork(theme.assets) } : theme
+) };
 const immutableUrl = (alias, asset) => '/api/assets/files/' + asset.sha256 + '/' + alias.split('/').at(-1);
 const assets = new Map([
   ['/api/' + proofKey, { key: proofKey, type: 'image/webp', size: 218, sha256: proofHash, bundled: proofImage }],
