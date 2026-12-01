@@ -1,3 +1,4 @@
+import { stickerKeyPattern, stickerCatalogKey, validateStickerCatalog } from '../sticker-assets.js';
 import { artworkWorkflowError } from './github-identity.js';
 import { researchFetch } from './research.js';
 import { DOWNLOAD_ROUTE, downloadResearchExport } from './research-download.js';
@@ -8,7 +9,7 @@ const slug = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const objectKey = new RegExp(
   `^(?:assets/(?:themes|companions)/${slug}/(?:animations/|effects/|artwork/)?)?${slug}\\.([a-f0-9]{64})\\.(webp|png|jpe?g)$`
 );
-const mime = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg' };
+const mime = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif' };
 const hexPattern = /^[a-f0-9]{64}$/;
 const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
 
@@ -50,6 +51,8 @@ function validateImage(bytes, extension) {
       return bytes.length >= 20 && textAt(0, 'RIFF') && textAt(8, 'WEBP') &&
         new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(4, true) + 8 === bytes.length &&
         ['VP8 ', 'VP8L', 'VP8X'].some(tag => textAt(12, tag));
+    case 'gif':
+      return bytes.length >= 14 && (textAt(0, 'GIF87a') || textAt(0, 'GIF89a')) && bytes.at(-1) === 0x3b;
     case 'png':
       return bytes.length >= 33 && pngSignature.every((byte, index) => bytes[index] === byte) && textAt(12, 'IHDR');
     default:
@@ -121,7 +124,8 @@ export default {
     if (url.pathname === '/v1/research' || url.pathname.startsWith('/v1/research/')) return researchFetch(request, env);
     const isAsset = url.pathname.startsWith('/v1/assets/');
     const isHealth = url.pathname === '/v1/health';
-    if (url.search || (!isAsset && !isHealth)) return json({ ok: false, error: 'Unknown upload API route.' }, 404);
+    const isStickerCatalog = url.pathname === '/v1/stickers/catalog';
+    if (url.search || (!isAsset && !isHealth && !isStickerCatalog)) return json({ ok: false, error: 'Unknown upload API route.' }, 404);
     if (!env.GRAPHICS_ASSETS) {
       return json({ ok: false, error: 'Configure the graphics bucket binding.' }, 503);
     }
@@ -131,15 +135,32 @@ export default {
         authError.startsWith('github-keys-') ? 503 : 401,
         { 'WWW-Authenticate': 'Bearer', 'X-SLINK-Upload-Auth': authError });
     }
-    if (isHealth && request.method === 'GET') return json({ ok: true, service: 'slink-agent-assets', maxBytes });
+    if (isHealth && request.method === 'GET') return json({ ok: true, service: 'slink-agent-assets', maxBytes, stickerCatalogVersion: 1 });
+    if (isStickerCatalog) {
+      if (request.method !== 'PUT') return json({ ok:false,error:'Use PUT to publish a sticker catalog.' },405,{Allow:'PUT'});
+      if (request.headers.get('Content-Type') !== 'application/json') return json({ ok:false,error:'Send a JSON sticker catalog.' },415);
+      let value;
+      try {
+        value = await validateStickerCatalog(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await readUpload(request))),env.GRAPHICS_ASSETS);
+      } catch (error) {
+        return json({ok:false,error:error.message},error instanceof UploadError?error.status:422);
+      }
+      try {
+        await env.GRAPHICS_ASSETS.put(stickerCatalogKey,JSON.stringify(value),{httpMetadata:{contentType:'application/json'}});
+        return json({ok:true,count:value.rows.length});
+      } catch {
+        return json({ok:false,error:'R2 could not publish the sticker catalog. Try again.'},503);
+      }
+    }
     if (!isAsset || request.method !== 'PUT') {
       return json({ ok: false, error: 'Use PUT for uploads or GET for health.' }, 405, { Allow: isAsset ? 'PUT' : 'GET' });
     }
     const key = url.pathname.slice('/v1/assets/'.length);
+    const sticker = key.length <= 200 && stickerKeyPattern.exec(key);
     const match = key.length <= 200 && objectKey.exec(key);
-    if (!match) return json({ ok: false, error: 'Use a supported graphics key ending in its SHA-256 and image extension.' }, 400);
+    if (!match && !sticker) return json({ ok: false, error: 'Use a supported graphics key ending in its SHA-256 and image extension.' }, 400);
     try {
-      return await putAsset(request, env.GRAPHICS_ASSETS, key, match[1], match[2]);
+      return await putAsset(request, env.GRAPHICS_ASSETS, key, sticker ? sticker[2] : match[1], sticker ? sticker[3] : match[2]);
     } catch (error) {
       if (error instanceof UploadError) return json({ ok: false, error: error.message }, error.status);
       console.error('Agent artwork upload failed', error?.name || 'Error');

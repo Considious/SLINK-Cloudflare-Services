@@ -1,3 +1,4 @@
+import { serveStickerAsset, stickerPublicPrefix } from '../sticker-assets.js';
 import publicThemeAssets from './public-theme-assets.json' with { type: 'json' };
 
 // This generated 64×64 WebP is a public delivery fixture with no product artwork.
@@ -47,6 +48,7 @@ async function readAsset(asset, bucket) {
 }
 
 export async function servePublicAsset(request, url, proofBucket, themeBucket) {
+  if (url.pathname.startsWith(stickerPublicPrefix)) return serveStickerAsset(request, url, themeBucket);
   const headers = new Headers({
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Expose-Headers': 'ETag',

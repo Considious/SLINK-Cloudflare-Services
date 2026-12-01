@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import worker from './worker.js';
+import { serveStickerAsset } from '../sticker-assets.js';
 
 const token = 'ab'.repeat(32);
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -18,13 +19,19 @@ function fixture() {
     GRAPHICS_ASSETS: {
       async put(key, bytes, { onlyIf, httpMetadata, customMetadata }) {
         writes++;
-        assert.equal(onlyIf.get('If-None-Match'), '*');
-        if (objects.has(key)) return null;
-        const object = { size: bytes.length, httpMetadata, customMetadata };
+        if (onlyIf) {
+          assert.equal(onlyIf.get('If-None-Match'), '*');
+          if (objects.has(key)) return null;
+        }
+        const object = { size: Buffer.byteLength(bytes), httpMetadata, customMetadata, body: bytes };
         objects.set(key, object);
         return object;
       },
-      async head(key) { return objects.get(key); }
+      async head(key) { return objects.get(key); },
+      async get(key) { return objects.get(key); },
+      async list({ prefix }) {
+        return {objects:[...objects].filter(([key])=>key.startsWith(prefix)).map(([key,value])=>({key,...value})),truncated:false};
+      }
     }
   };
   return { env, objects, writes: () => writes };
@@ -107,4 +114,33 @@ test('requires a credential when the legacy upload secret is absent', async () =
   delete env.ASSET_UPLOAD_TOKEN_SHA256;
   assert.equal((await worker.fetch(request(), env)).status, 401);
   assert.equal(writes(), 0);
+});
+
+test('uploads GIF stickers, publishes only verified catalog entries, and serves public previews', async () => {
+  const {env}=fixture();
+  const gif=Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7','base64');
+  const key='assets/stickers/gobfather/candy-bribe.'+hash(gif)+'.gif';
+  const upload=url=>request(url,{body:gif,headers:{Authorization:'Bearer '+token,'Content-Type':'image/gif'}});
+  assert.equal((await worker.fetch(upload('/v1/assets/'+key),env)).status,201);
+  assert.equal((await worker.fetch(upload('/v1/assets/'+key.replace('gobfather','other')),env)).status,400);
+  assert.equal((await worker.fetch(upload('/v1/assets/'+key.replace('stickers','themes')),env)).status,400);
+  const publish=(row,authorization='Bearer '+token)=>worker.fetch(request('/v1/stickers/catalog',{
+    body:JSON.stringify({schema:1,rows:[row]}),headers:{Authorization:authorization,'Content-Type':'application/json'}
+  }),env);
+  const row={shortcode:':gobfather.candy-bribe:',title:'Candy Bribe',image:key,preview:null};
+  assert.equal((await publish(row,'')).status,401);
+  assert.equal((await publish({...row,shortcode:':jack-o-slink.candy-bribe:'})).status,422);
+  assert.equal((await publish({...row,image:key.replace(hash(gif),'a'.repeat(64))})).status,422);
+  assert.equal((await publish(row)).status,200);
+  const get=(path,method='GET')=>{
+    const url=new URL('https://cdn.example'+path);
+    return serveStickerAsset(new Request(url,{method}),url,env.GRAPHICS_ASSETS);
+  };
+  assert.deepEqual(await (await get('/api/assets/stickers/catalog.json')).json(),{schema:1,rows:[row]});
+  const payload=await get('/api/'+key);
+  assert.equal(payload.headers.get('Content-Type'),'image/gif');
+  assert.equal(payload.headers.get('Access-Control-Allow-Origin'),'*');
+  assert.deepEqual(Buffer.from(await payload.arrayBuffer()),gif);
+  assert.equal((await get('/api/'+key,'HEAD')).status,200);
+  assert.equal((await get('/api/'+key.replace('gobfather','other'))).status,404);
 });
