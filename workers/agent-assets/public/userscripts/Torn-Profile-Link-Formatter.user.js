@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name        Torn Profile Link Formatter
-// @namespace   GNSC4 [268863]
-// @version     1.6.30
+// @namespace   Considious [3853023]
+// @version     2.0
 // @downloadURL https://assets.sharedliveintelligencenetwork.app/userscripts/Torn-Profile-Link-Formatter.user.js
 // @updateURL   https://assets.sharedliveintelligencenetwork.app/userscripts/Torn-Profile-Link-Formatter.user.js
 // @description Formatted profile links, FFScouter fallback, and two-click faction chat sharing for members and incoming chain attacks.
-// @author      GNS-C4 [3960752]
-// @contributor Considious [3853023]
+// @author      GNS-C4 [3960752] (Original)
+// @contributor Considious [3853023] (Fork and rewrite)
 // @match       https://www.torn.com/profiles.php?XID=*
 // @match       https://www.torn.com/factions.php*
 // @grant       GM_addStyle

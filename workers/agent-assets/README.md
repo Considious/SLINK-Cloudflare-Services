@@ -7,7 +7,9 @@ https://assets.sharedliveintelligencenetwork.app/userscripts/Torn-Profile-Link-F
 The hosted file lives in `public/userscripts/` and uses that URL for installation
 and updates. The first hosted release, 1.6.30, uses the script body from
 `Considious/Torn-Scripts-Public` commit `c7f248f8bc88affaa6374e1c23123fc720672c64`.
-Update the file and increment its userscript version for subsequent releases.
+For later releases, update this file and increment its userscript version.
+Push to `SLINK-Cloudflare-Services/main` and Cloudflare Builds automatically
+deploys the assets Worker and its static files.
 
 ## PDA release publishing
 
