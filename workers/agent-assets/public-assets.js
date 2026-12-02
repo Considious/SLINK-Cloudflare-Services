@@ -77,7 +77,7 @@ async function readAsset(asset, bucket) {
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
   if (bytes.byteLength !== asset.size || hex !== asset.sha256) throw new Error('Asset checksum does not match its registry entry.');
-  return bytes;
+  return new Uint8Array(bytes);
 }
 
 export async function servePublicAsset(request, url, proofBucket, themeBucket) {
@@ -95,7 +95,9 @@ export async function servePublicAsset(request, url, proofBucket, themeBucket) {
   const packId = /^\/api\/assets\/theme-packs\/([a-z0-9-]+)\.json$/.exec(url.pathname)?.[1];
   const metadata = packId ? packManifest(packId) :
     url.pathname === '/api/assets/theme-catalog.json' ? { catalog, source:'assets-worker' } : null;
-  const encode = Boolean(asset && url.pathname.startsWith('/api/assets/files/') && url.search === '?encoding=base64');
+  // Keep the original URL for installed clients. Version 2 bypasses cached empty responses.
+  const encode = Boolean(asset && url.pathname.startsWith('/api/assets/files/') &&
+    (url.search === '?encoding=base64' || url.search === '?encoding=base64&v=2'));
   if ((!asset && !metadata) || url.search && !encode) return failure(isHead ? null : 'Unknown SLINK asset.', 404, headers);
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers });

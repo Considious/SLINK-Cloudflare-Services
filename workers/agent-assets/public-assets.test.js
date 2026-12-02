@@ -54,14 +54,21 @@ test('the verified text transport encodes only an allowlisted immutable asset',a
  const sha256=createHash('sha256').update(bytes).digest('hex');
  const bucket={get:async key=>{
   assert.equal(key,'assets/themes/halloween-2026/halloween-2026-brand.'+sha256+'.png');
-  return {size:bytes.length,arrayBuffer:async()=>bytes};
+  // R2 returns an ArrayBuffer. A Node Buffer would mask a broken byte view.
+  return {size:bytes.length,arrayBuffer:()=>new Response(bytes).arrayBuffer()};
  }};
- const response=await request('/api/assets/files/'+sha256+'/'+filename+'?encoding=base64',{GRAPHICS_ASSETS:bucket});
- assert.equal(response.status,200);
- assert.equal(response.headers.get('Content-Type'),'application/json; charset=utf-8');
- const result=await response.json();
- assert.equal(result.type,'image/png');
- assert.deepEqual(Buffer.from(result.image,'base64'),bytes);
+ const immut='/api/assets/files/'+sha256+'/'+filename;
+ const env={GRAPHICS_ASSETS:bucket};
+ for(const query of ['?encoding=base64','?encoding=base64&v=2']){
+  const response=await request(immut+query,env);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('Content-Type'),'application/json; charset=utf-8');
+  const result=await response.json();
+  assert.equal(result.type,'image/png');
+  assert.equal(result.image.length,4*Math.ceil(bytes.length/3));
+  assert.deepEqual(Buffer.from(result.image,'base64'),bytes);
+ }
+ assert.deepEqual(Buffer.from(await (await request(immut,env)).arrayBuffer()),bytes);
  assert.equal((await request('/api/assets/themes/'+filename+'?encoding=base64')).status,404);
 });
 
