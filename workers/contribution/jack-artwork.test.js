@@ -83,3 +83,32 @@ test('GobFather sprites require Candy Cartel or admin and use the private pack n
     assert.equal(Buffer.from((await result.json()).image,'base64').length,size);
   }
 });
+
+test('Saint Slick uses the Christmas entitlement and private art namespace', async ()=>{
+  const hash='cad976408faaeb743b04562db275a24981b79c0b5e201061a8c640f859e3c5ef';
+  const filename='grumpy-idle.'+hash+'.webp',size=211916;
+  let reads=0;
+  const env={GRAPHICS_ASSETS:{async get(key){
+    assert.equal(key,'assets/companions/saint-slick/'+filename);
+    reads++;
+    return {size,customMetadata:{sha256:hash},body:new Response(new Uint8Array(size)).body,
+      arrayBuffer:async()=>new Uint8Array(size).buffer};
+  }}};
+  const serve=(scope,path)=> {
+    const incoming=new URL('https://artwork.example/api/graphics/companions/saint-slick/'+path);
+    return serveJackArtwork(new Request(incoming),incoming,env,{
+      permissionSession:async()=>scope?{user_id:7}:null,loadPermissions:async()=>({scope}),
+      hasScope:(permissions,value)=>permissions.scope===value,json:(data,status)=>Response.json(data,{status})
+    });
+  };
+  assert.equal((await serve(null,filename)).status,401);
+  assert.equal((await serve('slink.theme.halloween',filename)).status,403);
+  assert.equal((await serve('slink.theme.christmas2026','missing.webp')).status,404);
+  assert.equal(reads,0);
+  const image=await serve('slink.theme.christmas2026',filename);
+  assert.equal(image.headers.get('ETag'),'"'+hash+'"');
+  assert.equal((await image.arrayBuffer()).byteLength,size);
+  const mobile=await serve('admin.*',filename+'?encoding=base64');
+  assert.equal(Buffer.from((await mobile.json()).image,'base64').length,size);
+  assert.equal(reads,2);
+});

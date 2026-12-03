@@ -1,5 +1,6 @@
 export const JACK_ARTWORK_PATH = '/api/graphics/companions/jack-o-slink/';
 export const GOBFATHER_ARTWORK_PATH = '/api/graphics/companions/gobfather/';
+export const SAINT_SLICK_ARTWORK_PATH = '/api/graphics/companions/saint-slick/';
 const halloweenScope = 'slink.theme.halloween';
 const artwork = new Map(Object.entries({
   "jack-o-slink-idle.4ee8f4e8cfc57dc25a9f3dd84c8e530c932f5e8b05d4cb6befd77c781f49b7ec.webp": {
@@ -171,15 +172,46 @@ const gobfatherArtwork = new Map(Object.entries({
   }
 }));
 
+const saintSlickArtwork = new Map(Object.entries({
+  "among-your-people.a9977303500155eeaeec0d49b370c7a12aeb563f39d079d6df49ddfee47073f2.webp": {
+    "sha256": "a9977303500155eeaeec0d49b370c7a12aeb563f39d079d6df49ddfee47073f2",
+    "size": 228950
+  },
+  "grumpy-idle.cad976408faaeb743b04562db275a24981b79c0b5e201061a8c640f859e3c5ef.webp": {
+    "sha256": "cad976408faaeb743b04562db275a24981b79c0b5e201061a8c640f859e3c5ef",
+    "size": 211916
+  },
+  "naughty-list.ce2612d4bd9560bdac974177237a0515b859eb47c9f3d2f0fadb44bdd4ecfd91.webp": {
+    "sha256": "ce2612d4bd9560bdac974177237a0515b859eb47c9f3d2f0fadb44bdd4ecfd91",
+    "size": 257676
+  },
+  "not-for-you.f4cef2495c06d0253ddb9dcbfa253f098bf9d13f7643901baa1943700640abe7.webp": {
+    "sha256": "f4cef2495c06d0253ddb9dcbfa253f098bf9d13f7643901baa1943700640abe7",
+    "size": 228264
+  },
+  "race-crash.6946629cf927cdff37c1c7c91bdad0f87e2693b0287449468aa19f3eab4c5256.webp": {
+    "sha256": "6946629cf927cdff37c1c7c91bdad0f87e2693b0287449468aa19f3eab4c5256",
+    "size": 269228
+  },
+  "race-drive.5547a3748bd596ad9d237825c23e36a5c001ca390cc04b057524bbde10623c9c.webp": {
+    "sha256": "5547a3748bd596ad9d237825c23e36a5c001ca390cc04b057524bbde10623c9c",
+    "size": 270282
+  }
+}));
+
 export async function serveJackArtwork(request, url, env, { permissionSession, loadPermissions, hasScope, json }) {
-  const gobfather = url.pathname.startsWith(GOBFATHER_ARTWORK_PATH);
-  const name = gobfather ? 'The GobFather' : 'Jack O’ Slink';
-  const scope = gobfather ? 'slink.theme.candy-cartel' : halloweenScope;
-  const key = url.pathname.slice((gobfather ? GOBFATHER_ARTWORK_PATH : JACK_ARTWORK_PATH).length);
-  const objectKey = gobfather ? 'assets/companions/gobfather/' + key : key;
-  const asset = (gobfather ? gobfatherArtwork : artwork).get(key);
+  const pack = url.pathname.startsWith(SAINT_SLICK_ARTWORK_PATH)
+    ? { path:SAINT_SLICK_ARTWORK_PATH, name:'Saint Slick', theme:'Christmas 2026', scope:'slink.theme.christmas2026',
+        prefix:'assets/companions/saint-slick/', assets:saintSlickArtwork }
+    : url.pathname.startsWith(GOBFATHER_ARTWORK_PATH)
+      ? { path:GOBFATHER_ARTWORK_PATH, name:'The GobFather', theme:'Candy Cartel', scope:'slink.theme.candy-cartel',
+          prefix:'assets/companions/gobfather/', assets:gobfatherArtwork }
+      : { path:JACK_ARTWORK_PATH, name:'Jack O’ Slink', theme:'Halloween', scope:halloweenScope, prefix:'', assets:artwork };
+  const key = url.pathname.slice(pack.path.length);
+  const objectKey = pack.prefix + key;
+  const asset = pack.assets.get(key);
   const base64 = url.search === '?encoding=base64';
-  if (!asset || (url.search && !base64)) return json({ ok:false, error:name + ' artwork version is unavailable. Update SLINK and try again.' }, 404);
+  if (!asset || (url.search && !base64)) return json({ ok:false, error:pack.name + ' artwork version is unavailable. Update SLINK and try again.' }, 404);
   if (request.method !== 'GET') return json({ ok:false, error:'Use GET to download companion artwork.' }, 405);
 
   try {
@@ -187,8 +219,8 @@ export async function serveJackArtwork(request, url, env, { permissionSession, l
     if (!session) return json({ ok:false, error:'Open SLINK Access and refresh permissions to load companion artwork.' }, 401);
     const permissions = await loadPermissions(env, Number(session.user_id), Number(session.faction_id) || 0,
       Date.now(), String(session.faction_position || ''));
-    if (!hasScope(permissions, scope) && !hasScope(permissions, 'admin.*')) {
-      return json({ ok:false, error:name + ' artwork requires the ' + (gobfather ? 'Candy Cartel' : 'Halloween') + ' theme entitlement.' }, 403);
+    if (!hasScope(permissions, pack.scope) && !hasScope(permissions, 'admin.*')) {
+      return json({ ok:false, error:pack.name + ' artwork requires the ' + pack.theme + ' theme entitlement.' }, 403);
     }
     if (!env.GRAPHICS_ASSETS) return json({ ok:false, error:'The private graphics bucket is not configured on the artwork service.' }, 503);
     const object = await env.GRAPHICS_ASSETS.get(objectKey);

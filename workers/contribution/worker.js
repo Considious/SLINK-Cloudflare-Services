@@ -1,5 +1,5 @@
 import '../shared/errors.js';
-import { GOBFATHER_ARTWORK_PATH, JACK_ARTWORK_PATH, serveJackArtwork } from './jack-artwork.js';
+import { GOBFATHER_ARTWORK_PATH, JACK_ARTWORK_PATH, SAINT_SLICK_ARTWORK_PATH, serveJackArtwork } from './jack-artwork.js';
 /**
  * SLINK Contribution Service
  *
@@ -83,7 +83,7 @@ const worker = {
         }
 
         const url = new URL(request.url);
-        if (url.pathname.startsWith(JACK_ARTWORK_PATH) || url.pathname.startsWith(GOBFATHER_ARTWORK_PATH)) {
+        if (url.pathname.startsWith(JACK_ARTWORK_PATH) || url.pathname.startsWith(GOBFATHER_ARTWORK_PATH) || url.pathname.startsWith(SAINT_SLICK_ARTWORK_PATH)) {
             return serveJackArtwork(request, url, env, { permissionSession, loadPermissions, hasScope, json:jsonResponse });
         }
         const backup=await handleFairFightBackup(request,env,{session:permissionSession,json:jsonResponse,hasScope});
