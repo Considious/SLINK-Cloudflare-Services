@@ -177,6 +177,10 @@ const saintSlickArtwork = new Map(Object.entries({
     "sha256": "a9977303500155eeaeec0d49b370c7a12aeb563f39d079d6df49ddfee47073f2",
     "size": 228950
   },
+  "christmas-town-expedition.7a5f4920cd5fbdf2c744305834b5dcf3b2c5e3e5e9536e73ff3b2f0d28592ba9.webp": {
+    "sha256": "7a5f4920cd5fbdf2c744305834b5dcf3b2c5e3e5e9536e73ff3b2f0d28592ba9",
+    "size": 359812
+  },
   "grumpy-idle.cad976408faaeb743b04562db275a24981b79c0b5e201061a8c640f859e3c5ef.webp": {
     "sha256": "cad976408faaeb743b04562db275a24981b79c0b5e201061a8c640f859e3c5ef",
     "size": 211916
