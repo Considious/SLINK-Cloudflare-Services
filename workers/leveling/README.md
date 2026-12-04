@@ -6,12 +6,13 @@ deployment credentials or member API keys.
 
 ## Release identification
 
-Release `0.16.4-remove-csv-bootstrap` removed the master CSV bootstrap import. Existing targets stay in D1 and target discovery continues through the existing collectors.
+The current release, `0.16.4-remove-csv-bootstrap`, removes the master CSV
+bootstrap import. Existing targets stay in D1 and the existing collectors
+continue to discover targets.
 
 Every deployable source change updates `WORKER_VERSION` near the top of
 `worker.js`. The root route, health route, and every response header expose that
-version. The current release is identified as
-`0.16.0-r2-hourly-scheduling`. It adds an R2-backed hourly schedule and daily
+version. Release `0.16.0-r2-hourly-scheduling` added an R2-backed hourly schedule and daily
 recovery backups without removing the existing indexed five-minute claim
 route. This makes the rollout additive: the new client can be tested against
 R2 while the deployed client continues using the existing D1 scheduler.
