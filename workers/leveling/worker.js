@@ -2,7 +2,7 @@ import '../shared/errors.js';
 /**
  * SLINK Leveling API Worker
  *
- * Release: 0.16.3-readable-errors
+ * Release: 0.16.4-remove-csv-bootstrap
  *
  * Update WORKER_VERSION for every Worker code change that may be deployed.
  * It is returned by the root and health routes and included in every response
@@ -22,11 +22,8 @@ import {
     shouldWriteDailyBackup
 } from './hourly-materializer.js';
 
-const WORKER_VERSION = '0.16.3-readable-errors';
+const WORKER_VERSION = '0.16.4-remove-csv-bootstrap';
 
-const MASTER_CSV_URL =
-    'https://raw.githubusercontent.com/Considious/Torn-Scripts/main/' +
-    'Slinkies-Leveling-Targets/Master-Leveling-Targets.csv';
 const FFSCOUTER_TARGETS_URL = 'https://ffscouter.com/api/v1/get-targets';
 
 const TERMS_VERSION = '2026-11-23';
@@ -326,17 +323,6 @@ const worker = {
             if (authorization.response) return authorization.response;
 
             return handleDeprecatedFairFightReport();
-        }
-
-        if (
-            url.pathname === '/api/admin/bootstrap-targets' &&
-            request.method === 'POST'
-        ) {
-            if (!await isAdminRequest(request, env)) {
-                return unauthorizedAdminResponse();
-            }
-
-            return handleBootstrapTargets(env);
         }
 
         if (
@@ -1409,118 +1395,6 @@ function importSessionKey(secret, keyUsages) {
         false,
         keyUsages
     );
-}
-
-
-// ================================================================
-// Master target bootstrap
-// ================================================================
-
-async function handleBootstrapTargets(env) {
-    try {
-        const response = await fetch(MASTER_CSV_URL, {
-            headers: {
-                'User-Agent': 'Slinky-Leveling-Worker'
-            }
-        });
-
-        if (!response.ok) {
-            throw new Error(
-                `GitHub master list request failed: HTTP ${response.status}`
-            );
-        }
-
-        // The repository-owned master list is intentionally small and bounded.
-        const csvText = await response.text();
-        const rows = parseCsv(csvText);
-
-        const targets = rows
-            .map(normalizeMasterTarget)
-            .filter(target => {
-                return (
-                    Number.isInteger(target.id) &&
-                    target.id > 0 &&
-                    target.name
-                );
-            });
-
-        if (!targets.length) {
-            throw new Error('Master CSV produced zero valid targets.');
-        }
-
-        const uniqueTargets = deduplicateTargets(targets);
-
-        const upsertStatement = env.DB.prepare(`
-            INSERT INTO targets (
-                id,
-                name,
-                level,
-                total_stats,
-                sources,
-                updated_at
-            )
-            VALUES (?1, ?2, ?3, ?4, ?5, CURRENT_TIMESTAMP)
-
-            ON CONFLICT(id) DO UPDATE SET
-                name = excluded.name,
-                level = excluded.level,
-                total_stats = excluded.total_stats,
-                sources = excluded.sources,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE targets.name IS NOT excluded.name
-               OR targets.level IS NOT excluded.level
-               OR targets.total_stats IS NOT excluded.total_stats
-               OR targets.sources IS NOT excluded.sources
-        `);
-
-        let processed = 0;
-
-        for (
-            let index = 0;
-            index < uniqueTargets.length;
-            index += IMPORT_BATCH_SIZE
-        ) {
-            const chunk = uniqueTargets.slice(
-                index,
-                index + IMPORT_BATCH_SIZE
-            );
-
-            const statements = chunk.map(target => {
-                return upsertStatement.bind(
-                    target.id,
-                    target.name,
-                    target.level,
-                    target.totalStats,
-                    target.sources
-                );
-            });
-
-            await env.DB.batch(statements);
-            processed += chunk.length;
-        }
-
-        const databaseCount = await env.DB
-            .prepare('SELECT COUNT(*) AS count FROM targets')
-            .first();
-
-        return jsonResponse({
-            ok: true,
-            source: MASTER_CSV_URL,
-            csv_rows: rows.length,
-            valid_targets: targets.length,
-            unique_targets: uniqueTargets.length,
-            processed,
-            targets_in_database: databaseCount?.count ?? 0
-        });
-    } catch (error) {
-        return jsonResponse(
-            {
-                ok: false,
-                error: errorMessage(error)
-            },
-            500
-        );
-    }
 }
 
 
@@ -3659,148 +3533,8 @@ function timingSafeEqual(left, right) {
 
 
 // ================================================================
-// CSV handling
+// Target deduplication
 // ================================================================
-
-function parseCsv(text) {
-    const rawRows = [];
-
-    let row = [];
-    let cell = '';
-    let quoted = false;
-
-    for (let index = 0; index < text.length; index++) {
-        const character = text[index];
-
-        if (quoted) {
-            if (
-                character === '"' &&
-                text[index + 1] === '"'
-            ) {
-                cell += '"';
-                index++;
-                continue;
-            }
-
-            if (character === '"') {
-                quoted = false;
-                continue;
-            }
-
-            cell += character;
-            continue;
-        }
-
-        if (character === '"') {
-            quoted = true;
-            continue;
-        }
-
-        if (character === ',') {
-            row.push(cell);
-            cell = '';
-            continue;
-        }
-
-        if (character === '\n') {
-            row.push(cell);
-            rawRows.push(row);
-
-            row = [];
-            cell = '';
-            continue;
-        }
-
-        if (character !== '\r') {
-            cell += character;
-        }
-    }
-
-    if (cell.length || row.length) {
-        row.push(cell);
-        rawRows.push(row);
-    }
-
-    if (!rawRows.length) {
-        return [];
-    }
-
-    const headers = rawRows
-        .shift()
-        .map(header => String(header || '').trim());
-
-    return rawRows
-        .filter(values => {
-            return values.some(value => String(value || '').trim());
-        })
-        .map(values => {
-            const object = {};
-
-            for (
-                let index = 0;
-                index < headers.length;
-                index++
-            ) {
-                object[headers[index]] = values[index] ?? '';
-            }
-
-            return object;
-        });
-}
-
-
-function normalizeMasterTarget(row) {
-    const id = Number(row.id);
-    const level = Number(row.level);
-
-    return {
-        id: Number.isInteger(id) ? id : 0,
-        name: String(row.name || '').trim(),
-        level: Number.isFinite(level) ? level : null,
-        totalStats: parseStatNumber(row.total),
-        sources: String(row.sources || '').trim()
-    };
-}
-
-
-function parseStatNumber(value) {
-    const text = String(value ?? '')
-        .trim()
-        .toLowerCase()
-        .replace(/,/g, '');
-
-    if (
-        !text ||
-        text === 'unknown' ||
-        text === 'null' ||
-        text === '—'
-    ) {
-        return null;
-    }
-
-    let multiplier = 1;
-    let numberText = text;
-
-    if (text.endsWith('k')) {
-        multiplier = 1_000;
-        numberText = text.slice(0, -1);
-    } else if (text.endsWith('m')) {
-        multiplier = 1_000_000;
-        numberText = text.slice(0, -1);
-    } else if (text.endsWith('b')) {
-        multiplier = 1_000_000_000;
-        numberText = text.slice(0, -1);
-    }
-
-    const numeric = Number(numberText);
-
-    if (!Number.isFinite(numeric)) {
-        return null;
-    }
-
-    return Math.round(numeric * multiplier);
-}
-
 
 function deduplicateTargets(targets) {
     const byId = new Map();
@@ -4183,8 +3917,6 @@ export const testing = {
     discoverLevelingTargets,
     nextDeterministicOkayCheckAt,
     normalizeStatus,
-    parseCsv,
-    parseStatNumber,
     rapidPenalty,
     runScheduledR2Maintenance,
     runScheduledVirtualCollector,

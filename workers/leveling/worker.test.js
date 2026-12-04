@@ -7,7 +7,7 @@ import { afterEach, describe, it } from 'node:test';
 import worker, { testing } from './worker.js';
 
 const originalFetch = globalThis.fetch;
-const WORKER_VERSION = '0.16.3-readable-errors';
+const WORKER_VERSION = '0.16.4-remove-csv-bootstrap';
 const TERMS_VERSION = '2026-11-23';
 const TERMS_DOCUMENT_SHA256 =
     '09593f5e51ade7079278b8c3f437782dd05837d0c514550610d725890a03390f';
@@ -24,6 +24,22 @@ afterEach(() => {
 
 
 describe('SLINK Leveling Worker', () => {
+    it('retires the master CSV route without opening a database or fetching upstream', async () => {
+        globalThis.fetch = async () => assert.fail('Retired import must never fetch');
+        const response = await worker.fetch(
+            new Request('https://worker.example/api/admin/bootstrap-targets', {
+                method: 'POST',
+                headers: { Authorization: 'Bearer correct-admin-token' }
+            }),
+            { ADMIN_TOKEN: 'correct-admin-token' }
+        );
+
+        assert.equal(response.status, 404);
+        const body = await response.json();
+        assert.equal(body.ok, false);
+        assert.equal(body.error_code, 'SLINK_ENDPOINT_NOT_FOUND');
+    });
+
     it('preserves root, health, admin, and CORS behavior', async () => {
         const db = createDatabase();
         const consentDb = createConsentDatabase();
@@ -1897,11 +1913,6 @@ describe('SLINK Leveling Worker', () => {
         assert.equal(
             testing.dailyFreshnessSlot(Date.UTC(2026, 7, 15, 23, 56)),
             2
-        );
-        assert.equal(testing.parseStatNumber('1.25m'), 1_250_000);
-        assert.deepEqual(
-            testing.parseCsv('id,name\r\n1,"Quoted, Name"\r\n'),
-            [{ id: '1', name: 'Quoted, Name' }]
         );
     });
 });
