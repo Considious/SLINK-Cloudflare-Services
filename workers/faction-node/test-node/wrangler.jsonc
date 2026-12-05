@@ -1,4 +1,5 @@
 {
+ "build": { "command": "node \"$(git rev-parse --show-toplevel)/scripts/check-asset-worker-ownership.mjs\"" },
  "name":"slink-faction-node-46978-test",
  "main":"../hosted-test-worker.js",
  "compatibility_date":"2026-08-06",

@@ -1,4 +1,5 @@
 {
+ "build": { "command": "node \"$(git rev-parse --show-toplevel)/scripts/check-asset-worker-ownership.mjs\"" },
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "slink-faction-node-test",
   "main": "worker.js",

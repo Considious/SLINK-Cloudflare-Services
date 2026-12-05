@@ -1,4 +1,5 @@
 {
+ "build": { "command": "node \"$(git rev-parse --show-toplevel)/scripts/check-asset-worker-ownership.mjs\"" },
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
   "name": "slinkcontributionworker",
   "main": "worker.js",

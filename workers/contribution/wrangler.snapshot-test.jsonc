@@ -1,4 +1,5 @@
 {
+ "build": { "command": "node \"$(git rev-parse --show-toplevel)/scripts/check-asset-worker-ownership.mjs\"" },
  "name":"slink-ff-backup-snapshot-audit-test",
  "main":"snapshot-worker.js",
  "compatibility_date":"2026-10-29",

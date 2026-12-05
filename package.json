@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "pretest": "npm run check:asset-owner",
+    "check:asset-owner": "node scripts/check-asset-worker-ownership.mjs",
     "test": "node --test workers/leveling/worker.test.js workers/contribution/worker.test.js workers/mugging/worker.test.js workers/war/worker.test.js",
     "test:leveling": "node --test workers/leveling/worker.test.js",
     "test:contribution": "node --test workers/contribution/worker.test.js",

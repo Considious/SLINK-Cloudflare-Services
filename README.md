@@ -4,6 +4,8 @@ Authoritative Cloudflare source for SLINK Workers, shared D1 migrations, and
 Worker-facing terms. Browser extension code and Torn userscripts live in their
 own repositories and do not trigger these deployments.
 
+[Worker ownership policy](WORKER-OWNERSHIP.md)
+
 ## Services
 
 | Cloudflare Worker | Git root directory | Build command | Deploy command | Build watch include |
@@ -26,7 +28,7 @@ Cloudflare and are not stored in this repository.
 - [`permissions`](permissions/README.md) owns the ordered migrations for the
   existing `slink-permissions` D1 database.
 - [`themes/catalog.json`](themes/catalog.json) is the central, declarative
-  SLINK theme catalog served through the War Worker. Updating visual tokens or
+  SLINK theme catalog served by the Asset Worker. Updating visual tokens or
   adding a theme does not require repackaging extension code.
 - [`terms`](terms) contains the shared API/data terms referenced by Leveling,
   War, and the Contribution Worker's shared permission gateway.

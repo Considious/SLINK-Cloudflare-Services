@@ -6,7 +6,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "keep_vars": true,
   "build": {
-    "command": "node publish-theme-catalog.mjs"
+    "command": "node \"$(git rev-parse --show-toplevel)/scripts/check-asset-worker-ownership.mjs\" && node \"$(git rev-parse --show-toplevel)/workers/war/publish-theme-catalog.mjs\""
   },
   "r2_buckets": [
     {
